@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CORA: Source Snapshot → WorkloadIR → Slurm Script</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1322;--panel:#14233a;--border:#31506d;--ink:#eff6ff;--muted:#a5bed5;--cyan:#7ae7df;--gold:#ffd38a;--green:#a4e2ab}
+    *{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font-family:system-ui,Segoe UI,sans-serif;line-height:1.48}
+    header{background:#101f35;padding:24px max(26px,4vw);border-bottom:1px solid var(--border)}header h1{margin:0;color:var(--cyan);font-size:29px}
+    header p{margin:7px 0;color:var(--muted)}nav{padding:12px 4vw;background:#192b42;position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--border)}a{color:var(--cyan)}nav a{text-decoration:none;font-weight:600}
+    main{max-width:1650px;margin:0 auto;padding:26px 4vw 80px}.warning{background:#443522;border:1px solid #97734a;color:#fff0d2;padding:14px 18px;margin:14px 0 26px;border-radius:8px}
+    section,.card{background:var(--panel);border:1px solid var(--border);padding:18px 22px;border-radius:10px;margin:17px 0}h2{color:var(--cyan);margin:10px 0 15px}h3{color:#ccecf4;margin:14px 0 8px}small,.muted{color:var(--muted)}
+    table{border-collapse:collapse;width:100%;font-size:14px;margin:15px 0}th,td{border:1px solid #34506c;padding:9px;vertical-align:top;text-align:left;word-break:break-word}th{background:#24405e;color:#e2fafb}tr:nth-child(even){background:#172940}
+    code,pre{font:14px/1.5 'DejaVu Sans Mono',Consolas,monospace}code{color:#d4f2fb}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;border:1px solid #41607a;border-radius:8px;background:#06101d;max-height:76vh;overflow:auto}
+    .good{color:var(--green);font-weight:700}.unknown{color:var(--gold);font-weight:700}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:14px}.cols>div{min-width:0}.pill{padding:3px 7px;border-radius:4px;background:#33506b;display:inline-block;font-size:12px}
+    details{margin-top:12px;border:1px solid var(--border);border-radius:7px;padding:10px;background:#102238}summary{cursor:pointer;color:var(--cyan);font-weight:650}
+    @media print{nav{display:none!important}main{max-width:none}pre{max-height:none}section{page-break-inside:avoid}}
+  </style>
+</head>
+<body>
+<header><h1>CORA: Source Snapshot → WorkloadIR → Slurm Script</h1><p>CORA · redacted historical P0-C evidence summary</p></header>
+<nav><a href="index.html">Overview</a><a href="lineage.html">Field lineage</a><a href="steps.html">40-step model</a><a href="comparison.html">Snapshot → IR → Slurm</a><a href="integrity.html">Integrity &amp; limits</a></nav>
+<main>
+<div class="warning"><b>Historical evidence, redacted for public review.</b> This static page preserves the scientific comparison and recorded execution semantics while replacing site identities, user names, private paths, credentials, and private data names with placeholders. It is not a fresh Kubernetes query, a live target connection, or a reproducibility certificate.</div>
+<section id="overview"><h2>Read this comparison correctly</h2><p><b>Kubernetes source snapshot:</b> read-only observed controller, Pods, images, resources, and runtime hints. <b>WorkloadIR:</b> checked application semantics and coordination requirements. <b>Slurm script:</b> site-specific scheduler and runtime implementation.</p><p><b>What this demonstrates:</b> a basic field mapper can translate resource and command fields, but the recorded P0-C path also carries a checked collective-training contract, governed artifact preparation, reviewed mapping, and scheduler-native launch. The comparison is a trace of historical recorded artifacts, not evidence that every scientific property was inferred autonomously.</p></section>
+<section class="cols">
+<div id="snapshot"><h3>1 — Recorded Kubernetes source snapshot</h3><p class="muted">Historical observation · 2026-11-13 · selected fields only</p><pre>{
+  "source_platform": "kubernetes",
+  "controller_kind": "StatefulSet",
+  "controller_name": "p0c-distributed-llm",
+  "observed_pod_count": 2,
+  "container_image": "docker.io/library/cora-p0c-distributed-llm:0.1.0",
+  "resource_requests": {"cpu": "4", "memory": "6Gi"},
+  "resource_limits": {"cpu": "5", "memory": "8Gi"},
+  "world_size": 2,
+  "backend": "gloo",
+  "max_steps": 12,
+  "hold_seconds": 3600,
+  "decomposition": "RANK_TOPOLOGY",
+  "collective_communication_required": true
+}</pre><details><summary>Why the raw snapshot is not bundled</summary><p>Raw source evidence can contain controller UIDs, node names, cluster DNS, resource versions, paths, dataset names, and operational metadata. Those values were reviewed but are not required to explain the public semantic transformation.</p></details></div>
+<div id="ir"><h3>2 — WorkloadIR projection</h3><p class="muted">Checked P0-C semantic representation</p><pre>{
+  "execution_class": "DISTRIBUTED_TRAINING",
+  "semantic_class": "STATIC_COLLECTIVE",
+  "dependency": "DEPENDENT",
+  "coordination": "COLLECTIVE",
+  "coordination_backend": "GLOO",
+  "data_distribution": "DISTRIBUTED_SAMPLER",
+  "model_distribution": "REPLICATED_DISTRIBUTED_MODEL",
+  "decomposition": "RANK_TOPOLOGY",
+  "world_size": 2,
+  "requires_collective_communication": true,
+  "requires_coordinated_startup": true,
+  "synchronization": "STEP_SYNCHRONIZED",
+  "completion_semantics": "COORDINATED_TRAINING_RUN"
+}</pre></div>
+<div id="slurm"><h3>3 — Target-native Slurm model</h3><p class="muted">Sanitized provider-rendered shape; target values are placeholders</p><pre>#!/usr/bin/env bash
+#SBATCH --job-name=cora-coordinated-workload
+#SBATCH --account=&lt;SLURM_ACCOUNT&gt;
+#SBATCH --partition=&lt;SLURM_PARTITION&gt;
+#SBATCH --qos=&lt;SLURM_QOS&gt;
+#SBATCH --time=00:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=2
+#SBATCH --ntasks-per-node=2
+#SBATCH --cpus-per-task=4
+
+# Provider checks the allocation, runtime, writable output, and exact artifact.
+# The authorized application contract uses two Gloo ranks and 12 steps.
+srun --ntasks=2 &lt;CONTAINER_RUNTIME&gt; exec &lt;TARGET_SIF&gt; \
+  python3 /opt/cora/app/train.py \
+  --dataset /opt/cora/data/sample_train_257.jsonl \
+  --output-dir &lt;OUTPUT_DIRECTORY&gt; --backend gloo --max-steps 12</pre></div>
+</section>
+<section id="translation"><h2>Where translation happens</h2><table><thead><tr><th>Stage</th><th>Recorded meaning</th><th>Public interpretation</th></tr></thead><tbody><tr><td>Observation</td><td>StatefulSet, two Pods, resources, runtime hints</td><td>Source facts are normalized without treating controller shape as scientific meaning.</td></tr><tr><td>Semantic checkpoint</td><td>Static collective, Gloo, rank topology, synchronized steps</td><td>Application requirements are checked separately from runtime observation.</td></tr><tr><td>Planning</td><td>Partition and target candidate records</td><td>Resources and topology become explicit candidate choices.</td></tr><tr><td>Execution</td><td>Shared allocation with two ranks</td><td>Slurm-native launch semantics replace Kubernetes launch semantics.</td></tr><tr><td>Verification</td><td>Scheduler completion, synchronization checks, archived per-file artifact hashes, and final certification in the later append-only report revision</td><td>Scientific verification is separate from process exit. An earlier report revision failed because a scheduler node-field parser confused <code>ReqNodeList</code> with <code>NodeList</code>; the public candidate has not undergone a fresh infrastructure-connected execution.</td></tr></tbody></table></section>
+<section id="links"><h2>Source navigation</h2><p>Use the <a href="../../../architecture.md">CORA architecture guide</a>, <a href="../../../publication/P0_SUPPORT_MATRIX.md">P0 support matrix</a>, and <a href="../../../reproducibility.md">reproducibility boundary</a> for implementation and claim limits.</p></section>
+</main></body></html>

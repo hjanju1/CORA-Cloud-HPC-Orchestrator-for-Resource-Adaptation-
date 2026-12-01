@@ -1,0 +1,49 @@
+{
+  "objects": [
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "cora-p0b-llm-dynamic-7",
+        "namespace": "cora-workloads",
+        "labels": {"cora.example/type": "llm-batch-inference"}
+      },
+      "spec": {
+        "backoffLimit": 0,
+        "template": {
+          "metadata": {"labels": {"job-name": "cora-p0b-llm-dynamic-7"}},
+          "spec": {
+            "restartPolicy": "Never",
+            "containers": [{
+              "name": "inference",
+              "image": "cora-p0b-llm-inference:0.1.0",
+              "command": ["python", "-m", "app.inference"],
+              "args": ["--input", "/input/sample_prompts_7.jsonl", "--output", "/workspace/results/dynamic-7/results.jsonl", "--model", "Qwen/Qwen2.5-0.5B-Instruct", "--model-revision", "7ae557604adf67be50417f59c2c2f167def9a775", "--batch-size", "2"],
+              "resources": {"requests": {"cpu": "4", "memory": "6Gi"}, "limits": {"cpu": "6", "memory": "10Gi"}},
+              "volumeMounts": [{"name": "input", "mountPath": "/input", "readOnly": true}]
+            }],
+            "volumes": [{"name": "input", "configMap": {"name": "cora-p0b-input-7", "items": [{"key": "sample_prompts_7.jsonl", "path": "sample_prompts_7.jsonl"}]}}]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "cora-p0b-llm-dynamic-7-pod",
+        "namespace": "cora-workloads",
+        "labels": {"job-name": "cora-p0b-llm-dynamic-7"},
+        "ownerReferences": [{"name": "cora-p0b-llm-dynamic-7", "kind": "Job"}]
+      },
+      "spec": {"nodeName": "k8s-worker1", "containers": []},
+      "status": {"phase": "Succeeded"}
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {"name": "cora-p0b-input-7", "namespace": "cora-workloads"},
+      "data": {"sample_prompts_7.jsonl": "{\"id\":\"p0001\",\"prompt\":\"one\"}\n{\"id\":\"p0002\",\"prompt\":\"two\"}\n{\"id\":\"p0003\",\"prompt\":\"three\"}\n{\"id\":\"p0004\",\"prompt\":\"four\"}\n{\"id\":\"p0005\",\"prompt\":\"five\"}\n{\"id\":\"p0006\",\"prompt\":\"six\"}\n{\"id\":\"p0007\",\"prompt\":\"seven\"}\n"}
+    }
+  ]
+}

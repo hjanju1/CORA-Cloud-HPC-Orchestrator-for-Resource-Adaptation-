@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cora.example/evaluation/resource_metrics.schema.json",
+  "title": "CORA normalized resource metrics",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requested_cpu", "requested_memory", "cpu_time", "peak_rss", "reserved_memory", "elapsed_time", "cpu_hours", "memory_hours", "statuses"],
+  "properties": {
+    "requested_cpu": {"type": ["number", "null"], "minimum": 0},
+    "requested_memory": {"type": ["number", "null"], "minimum": 0},
+    "cpu_time": {"type": ["number", "null"], "minimum": 0},
+    "peak_rss": {"type": ["number", "null"], "minimum": 0},
+    "reserved_memory": {"type": ["number", "null"], "minimum": 0},
+    "elapsed_time": {"type": ["number", "null"], "minimum": 0},
+    "cpu_hours": {"type": ["number", "null"], "minimum": 0},
+    "memory_hours": {"type": ["number", "null"], "minimum": 0},
+    "statuses": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "enum": ["MEASURED", "NOT_AVAILABLE", "NOT_COMPARABLE"]}
+    }
+  }
+}

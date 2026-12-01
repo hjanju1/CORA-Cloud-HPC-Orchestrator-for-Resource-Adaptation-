@@ -1,0 +1,16 @@
+{
+  "workload_family": "DYNAMIC_INDEPENDENT",
+  "source_snapshot": {
+    "source_platform": "kubernetes",
+    "namespace_or_scope": "fixture-p0b",
+    "workload_identity": "dynamic-workers",
+    "execution_objects": [],
+    "resource_requests": {"worker/cpu": "4", "worker/memory": "4Gi"},
+    "resource_limits": {"worker/cpu": "4", "worker/memory": "4Gi"},
+    "parallelism_hints": {"decomposition_kind": "DYNAMIC_INDEPENDENT", "fixture_or_observed_cardinality": 4}
+  },
+  "semantic_descriptor": {"decomposition": "DYNAMIC_INDEPENDENT", "collective_requirement": false},
+  "candidate": {"candidate_family": "DYNAMIC_INDEPENDENT", "candidate_id": "fixture-p0b-worker-pool"},
+  "target_plan": {"nodes": 1, "tasks": 4, "tasks_per_node": 4, "cpus_per_task": 4, "scheduler_parallelism": "DYNAMIC_WORKER_POOL"},
+  "execution_result": {"status": "UNVERIFIED"}
+}

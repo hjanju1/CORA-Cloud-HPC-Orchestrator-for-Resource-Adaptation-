@@ -1,0 +1,137 @@
+{"id": "p0120", "prompt": "What is a useful troubleshooting sequence for collective communication? Return a numbered list with four diagnostic steps."}
+{"id": "p0014", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept checkpoint provenance. Do not include markdown. Use a compact table when it improves clarity."}
+{"id": "p0033", "prompt": "Explain pod scheduling constraints to an engineer who knows Linux but is new to HPC. Give two practical examples."}
+{"id": "p0066", "prompt": "Summarize the main trade-offs of idempotent result validation in three concise sentences, focusing on reliability and cost. Use a compact table when it improves clarity."}
+{"id": "p0102", "prompt": "Design a small, reproducible experiment about network latency. Include inputs, one measurable output, and one caveat."}
+{"id": "p0024", "prompt": "Summarize the main trade-offs of collective communication in three concise sentences, focusing on reliability and cost."}
+{"id": "p0010", "prompt": "Summarize the main trade-offs of a read-only model cache in three concise sentences, focusing on reliability and cost. Keep the answer under 60 words."}
+{"id": "p0054", "prompt": "Explain network latency to an engineer who knows Linux but is new to AI. Give two practical examples."}
+{"id": "p0063", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept request batching. Do not include markdown."}
+{"id": "p0022", "prompt": "What is a useful troubleshooting sequence for network latency? Return a numbered list with four diagnostic steps."}
+{"id": "p0086", "prompt": "Write a short explanation of network latency for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0070", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept network latency. Do not include markdown."}
+{"id": "p0118", "prompt": "Compare network latency with a simpler alternative. State when each choice is appropriate and why. Keep the answer under 60 words."}
+{"id": "p0005", "prompt": "Explain backpressure to an engineer who knows Linux but is new to short summarization. Give two practical examples."}
+{"id": "p0074", "prompt": "Design a small, reproducible experiment about a read-only model cache. Include inputs, one measurable output, and one caveat."}
+{"id": "p0131", "prompt": "Explain autoscaling a batch queue to an engineer who knows Linux but is new to networking. Give two practical examples. Use a compact table when it improves clarity."}
+{"id": "p0049", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept pod scheduling constraints. Do not include markdown."}
+{"id": "p0130", "prompt": "Design a small, reproducible experiment about idempotent result validation. Include inputs, one measurable output, and one caveat."}
+{"id": "p0016", "prompt": "Write a short explanation of token generation limits for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0013", "prompt": "Compare content-addressed artifacts with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0076", "prompt": "Compare structured logs with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0081", "prompt": "Design a small, reproducible experiment about pod scheduling constraints. Include inputs, one measurable output, and one caveat."}
+{"id": "p0036", "prompt": "What is a useful troubleshooting sequence for CPU oversubscription? Return a numbered list with four diagnostic steps."}
+{"id": "p0123", "prompt": "Design a small, reproducible experiment about failure-domain isolation. Include inputs, one measurable output, and one caveat."}
+{"id": "p0126", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept checkpoint provenance. Do not include markdown."}
+{"id": "p0012", "prompt": "Explain structured logs to an engineer who knows Linux but is new to Kubernetes. Give two practical examples. Mention one assumption explicitly."}
+{"id": "p0032", "prompt": "Design a small, reproducible experiment about token generation limits. Include inputs, one measurable output, and one caveat."}
+{"id": "p0101", "prompt": "Summarize the main trade-offs of backpressure in three concise sentences, focusing on reliability and cost."}
+{"id": "p0041", "prompt": "Compare persistent volume access modes with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0107", "prompt": "Write a short explanation of failure-domain isolation for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0087", "prompt": "Summarize the main trade-offs of service discovery in three concise sentences, focusing on reliability and cost."}
+{"id": "p0136", "prompt": "Summarize the main trade-offs of collective communication in three concise sentences, focusing on reliability and cost. Keep the answer under 60 words."}
+{"id": "p0105", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept persistent volume access modes. Do not include markdown. Use a compact table when it improves clarity."}
+{"id": "p0069", "prompt": "Compare backpressure with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0021", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept backpressure. Do not include markdown."}
+{"id": "p0034", "prompt": "Compare idempotent result validation with a simpler alternative. State when each choice is appropriate and why. Mention one assumption explicitly."}
+{"id": "p0124", "prompt": "Explain structured logs to an engineer who knows Linux but is new to Kubernetes. Give two practical examples."}
+{"id": "p0001", "prompt": "What is a useful troubleshooting sequence for pod scheduling constraints? Return a numbered list with four diagnostic steps. Keep the answer under 60 words."}
+{"id": "p0045", "prompt": "Summarize the main trade-offs of content-addressed artifacts in three concise sentences, focusing on reliability and cost. Mention one assumption explicitly."}
+{"id": "p0043", "prompt": "What is a useful troubleshooting sequence for failure-domain isolation? Return a numbered list with four diagnostic steps."}
+{"id": "p0112", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept token generation limits. Do not include markdown."}
+{"id": "p0006", "prompt": "Compare network latency with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0079", "prompt": "Write a short explanation of request batching for a technical project handover. Avoid vendor-specific claims. Use a compact table when it improves clarity."}
+{"id": "p0137", "prompt": "Design a small, reproducible experiment about persistent volume access modes. Include inputs, one measurable output, and one caveat."}
+{"id": "p0093", "prompt": "Write a short explanation of content-addressed artifacts for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0109", "prompt": "Design a small, reproducible experiment about content-addressed artifacts. Include inputs, one measurable output, and one caveat. Keep the answer under 60 words."}
+{"id": "p0046", "prompt": "Design a small, reproducible experiment about checkpoint provenance. Include inputs, one measurable output, and one caveat. Keep the answer under 60 words."}
+{"id": "p0038", "prompt": "Summarize the main trade-offs of network latency in three concise sentences, focusing on reliability and cost."}
+{"id": "p0052", "prompt": "Summarize the main trade-offs of CPU oversubscription in three concise sentences, focusing on reliability and cost."}
+{"id": "p0057", "prompt": "What is a useful troubleshooting sequence for persistent volume access modes? Return a numbered list with four diagnostic steps."}
+{"id": "p0132", "prompt": "Compare CPU oversubscription with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0116", "prompt": "Design a small, reproducible experiment about CPU oversubscription. Include inputs, one measurable output, and one caveat."}
+{"id": "p0129", "prompt": "Summarize the main trade-offs of pod scheduling constraints in three concise sentences, focusing on reliability and cost."}
+{"id": "p0039", "prompt": "Design a small, reproducible experiment about service discovery. Include inputs, one measurable output, and one caveat."}
+{"id": "p0106", "prompt": "What is a useful troubleshooting sequence for a read-only model cache? Return a numbered list with four diagnostic steps."}
+{"id": "p0110", "prompt": "Explain checkpoint provenance to an engineer who knows Linux but is new to AI. Give two practical examples."}
+{"id": "p0047", "prompt": "Explain request batching to an engineer who knows Linux but is new to cloud computing. Give two practical examples."}
+{"id": "p0018", "prompt": "Design a small, reproducible experiment about idempotent result validation. Include inputs, one measurable output, and one caveat."}
+{"id": "p0004", "prompt": "Design a small, reproducible experiment about CPU oversubscription. Include inputs, one measurable output, and one caveat."}
+{"id": "p0011", "prompt": "Design a small, reproducible experiment about failure-domain isolation. Include inputs, one measurable output, and one caveat."}
+{"id": "p0084", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept CPU oversubscription. Do not include markdown."}
+{"id": "p0067", "prompt": "Design a small, reproducible experiment about autoscaling a batch queue. Include inputs, one measurable output, and one caveat. Mention one assumption explicitly."}
+{"id": "p0128", "prompt": "Write a short explanation of token generation limits for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0058", "prompt": "Write a short explanation of a read-only model cache for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0096", "prompt": "Explain token generation limits to an engineer who knows Linux but is new to general technical explanation. Give two practical examples."}
+{"id": "p0077", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept content-addressed artifacts. Do not include markdown."}
+{"id": "p0065", "prompt": "Write a short explanation of pod scheduling constraints for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0002", "prompt": "Write a short explanation of idempotent result validation for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0090", "prompt": "Compare a read-only model cache with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0072", "prompt": "Write a short explanation of collective communication for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0015", "prompt": "What is a useful troubleshooting sequence for request batching? Return a numbered list with four diagnostic steps."}
+{"id": "p0100", "prompt": "Write a short explanation of CPU oversubscription for a technical project handover. Avoid vendor-specific claims. Keep the answer under 60 words."}
+{"id": "p0092", "prompt": "What is a useful troubleshooting sequence for structured logs? Return a numbered list with four diagnostic steps. Use a compact table when it improves clarity."}
+{"id": "p0134", "prompt": "What is a useful troubleshooting sequence for network latency? Return a numbered list with four diagnostic steps."}
+{"id": "p0031", "prompt": "Summarize the main trade-offs of request batching in three concise sentences, focusing on reliability and cost."}
+{"id": "p0061", "prompt": "Explain content-addressed artifacts to an engineer who knows Linux but is new to short summarization. Give two practical examples."}
+{"id": "p0029", "prompt": "What is a useful troubleshooting sequence for content-addressed artifacts? Return a numbered list with four diagnostic steps."}
+{"id": "p0082", "prompt": "Explain idempotent result validation to an engineer who knows Linux but is new to structured-output instruction. Give two practical examples. Keep the answer under 60 words."}
+{"id": "p0073", "prompt": "Summarize the main trade-offs of persistent volume access modes in three concise sentences, focusing on reliability and cost. Keep the answer under 60 words."}
+{"id": "p0111", "prompt": "Compare request batching with a simpler alternative. State when each choice is appropriate and why. Mention one assumption explicitly."}
+{"id": "p0071", "prompt": "What is a useful troubleshooting sequence for service discovery? Return a numbered list with four diagnostic steps."}
+{"id": "p0020", "prompt": "Compare CPU oversubscription with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0008", "prompt": "What is a useful troubleshooting sequence for collective communication? Return a numbered list with four diagnostic steps."}
+{"id": "p0026", "prompt": "Explain a read-only model cache to an engineer who knows Linux but is new to structured-output instruction. Give two practical examples."}
+{"id": "p0095", "prompt": "Design a small, reproducible experiment about request batching. Include inputs, one measurable output, and one caveat."}
+{"id": "p0060", "prompt": "Design a small, reproducible experiment about structured logs. Include inputs, one measurable output, and one caveat."}
+{"id": "p0094", "prompt": "Summarize the main trade-offs of checkpoint provenance in three concise sentences, focusing on reliability and cost."}
+{"id": "p0062", "prompt": "Compare checkpoint provenance with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0075", "prompt": "Explain failure-domain isolation to an engineer who knows Linux but is new to networking. Give two practical examples."}
+{"id": "p0133", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept backpressure. Do not include markdown. Mention one assumption explicitly."}
+{"id": "p0098", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept idempotent result validation. Do not include markdown."}
+{"id": "p0055", "prompt": "Compare service discovery with a simpler alternative. State when each choice is appropriate and why. Keep the answer under 60 words."}
+{"id": "p0019", "prompt": "Explain autoscaling a batch queue to an engineer who knows Linux but is new to networking. Give two practical examples. Keep the answer under 60 words."}
+{"id": "p0119", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept service discovery. Do not include markdown."}
+{"id": "p0121", "prompt": "Write a short explanation of persistent volume access modes for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0009", "prompt": "Write a short explanation of persistent volume access modes for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0037", "prompt": "Write a short explanation of backpressure for a technical project handover. Avoid vendor-specific claims. Keep the answer under 60 words."}
+{"id": "p0042", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept a read-only model cache. Do not include markdown."}
+{"id": "p0056", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept collective communication. Do not include markdown. Mention one assumption explicitly."}
+{"id": "p0051", "prompt": "Write a short explanation of autoscaling a batch queue for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0068", "prompt": "Explain CPU oversubscription to an engineer who knows Linux but is new to Kubernetes. Give two practical examples."}
+{"id": "p0097", "prompt": "Compare pod scheduling constraints with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0115", "prompt": "Summarize the main trade-offs of autoscaling a batch queue in three concise sentences, focusing on reliability and cost."}
+{"id": "p0040", "prompt": "Explain collective communication to an engineer who knows Linux but is new to general technical explanation. Give two practical examples. Use a compact table when it improves clarity."}
+{"id": "p0108", "prompt": "Summarize the main trade-offs of structured logs in three concise sentences, focusing on reliability and cost."}
+{"id": "p0053", "prompt": "Design a small, reproducible experiment about backpressure. Include inputs, one measurable output, and one caveat. Use a compact table when it improves clarity."}
+{"id": "p0050", "prompt": "What is a useful troubleshooting sequence for idempotent result validation? Return a numbered list with four diagnostic steps."}
+{"id": "p0099", "prompt": "What is a useful troubleshooting sequence for autoscaling a batch queue? Return a numbered list with four diagnostic steps."}
+{"id": "p0017", "prompt": "Summarize the main trade-offs of pod scheduling constraints in three concise sentences, focusing on reliability and cost."}
+{"id": "p0113", "prompt": "What is a useful troubleshooting sequence for pod scheduling constraints? Return a numbered list with four diagnostic steps."}
+{"id": "p0027", "prompt": "Compare failure-domain isolation with a simpler alternative. State when each choice is appropriate and why. Use a compact table when it improves clarity."}
+{"id": "p0080", "prompt": "Summarize the main trade-offs of token generation limits in three concise sentences, focusing on reliability and cost."}
+{"id": "p0122", "prompt": "Summarize the main trade-offs of a read-only model cache in three concise sentences, focusing on reliability and cost. Mention one assumption explicitly."}
+{"id": "p0117", "prompt": "Explain backpressure to an engineer who knows Linux but is new to short summarization. Give two practical examples."}
+{"id": "p0028", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept structured logs. Do not include markdown. Keep the answer under 60 words."}
+{"id": "p0007", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept service discovery. Do not include markdown."}
+{"id": "p0048", "prompt": "Compare token generation limits with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0088", "prompt": "Design a small, reproducible experiment about collective communication. Include inputs, one measurable output, and one caveat."}
+{"id": "p0114", "prompt": "Write a short explanation of idempotent result validation for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0089", "prompt": "Explain persistent volume access modes to an engineer who knows Linux but is new to HPC. Give two practical examples. Mention one assumption explicitly."}
+{"id": "p0127", "prompt": "What is a useful troubleshooting sequence for request batching? Return a numbered list with four diagnostic steps. Keep the answer under 60 words."}
+{"id": "p0064", "prompt": "What is a useful troubleshooting sequence for token generation limits? Return a numbered list with four diagnostic steps. Keep the answer under 60 words."}
+{"id": "p0135", "prompt": "Write a short explanation of service discovery for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0078", "prompt": "What is a useful troubleshooting sequence for checkpoint provenance? Return a numbered list with four diagnostic steps. Mention one assumption explicitly."}
+{"id": "p0083", "prompt": "Compare autoscaling a batch queue with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0025", "prompt": "Design a small, reproducible experiment about persistent volume access modes. Include inputs, one measurable output, and one caveat."}
+{"id": "p0044", "prompt": "Write a short explanation of structured logs for a technical project handover. Avoid vendor-specific claims."}
+{"id": "p0085", "prompt": "What is a useful troubleshooting sequence for backpressure? Return a numbered list with four diagnostic steps."}
+{"id": "p0091", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept failure-domain isolation. Do not include markdown. Keep the answer under 60 words."}
+{"id": "p0103", "prompt": "Explain service discovery to an engineer who knows Linux but is new to cloud computing. Give two practical examples."}
+{"id": "p0003", "prompt": "Summarize the main trade-offs of autoscaling a batch queue in three concise sentences, focusing on reliability and cost."}
+{"id": "p0023", "prompt": "Write a short explanation of service discovery for a technical project handover. Avoid vendor-specific claims. Mention one assumption explicitly."}
+{"id": "p0104", "prompt": "Compare collective communication with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0125", "prompt": "Compare content-addressed artifacts with a simpler alternative. State when each choice is appropriate and why."}
+{"id": "p0035", "prompt": "Return JSON with keys `concept`, `benefit`, and `caveat` for the concept autoscaling a batch queue. Do not include markdown."}
+{"id": "p0059", "prompt": "Summarize the main trade-offs of failure-domain isolation in three concise sentences, focusing on reliability and cost."}
+{"id": "p0030", "prompt": "Write a short explanation of checkpoint provenance for a technical project handover. Avoid vendor-specific claims."}

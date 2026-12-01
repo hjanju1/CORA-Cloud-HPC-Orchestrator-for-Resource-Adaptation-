@@ -1,0 +1,20 @@
+{
+  "workload_family": "COORDINATED_MULTI_RANK",
+  "source_snapshot": {
+    "source_platform": "kubernetes",
+    "namespace_or_scope": "fixture-p0c",
+    "workload_identity": "collective-training",
+    "execution_objects": [
+      {"kind": "Pod", "metadata": {"node_name": "worker-a"}},
+      {"kind": "Pod", "metadata": {"node_name": "worker-b"}}
+    ],
+    "resource_requests": {"trainer/cpu": "4", "trainer/memory": "6Gi"},
+    "resource_limits": {"trainer/cpu": "5", "trainer/memory": "8Gi"},
+    "parallelism_hints": {"decomposition_kind": "RANK_TOPOLOGY", "fixture_or_observed_cardinality": 2, "coordinated_startup_required": true, "collective_communication_required": true, "synchronization_type": "STEP_SYNCHRONIZED"}
+  },
+  "semantic_descriptor": {"decomposition": "RANK_TOPOLOGY", "collective_requirement": true, "coordinated_startup_requirement": "REQUIRED", "synchronization": "STEP_SYNCHRONIZED"},
+  "candidate": {"candidate_family": "COORDINATED_MULTI_RANK", "candidate_id": "fixture-p0c-coordinated"},
+  "target_plan": {"nodes": 1, "tasks": 2, "tasks_per_node": 2, "cpus_per_task": 4, "rank_count": 2, "scheduler_parallelism": "COORDINATED_ALLOCATION"},
+  "source_contract": {"world_size": 2, "backend": "gloo"},
+  "execution_result": {"status": "UNVERIFIED"}
+}

@@ -1,0 +1,24 @@
+{
+  "purpose": "Sanitized publication summary of the audited P0-C demonstration; not proof of a new execution",
+  "workload": "P0-C",
+  "source": "Kubernetes StatefulSet",
+  "target": "MN5 Slurm",
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0"
+  },
+  "scientific": {
+    "verification_status": "PASS",
+    "backend": "Gloo",
+    "world_size": 2,
+    "training_steps": 12,
+    "findings": []
+  },
+  "publication_limits": [
+    "The archived artifact-verification record includes per-file hashes, but raw output bytes are not bundled for fresh recomputation.",
+    "The historical workload completed successfully, passed scientific verification, and achieved final CORA certification in a later append-only report revision; an earlier report failed because of a scheduler node-field parsing defect.",
+    "This summary describes historical certification and does not constitute a fresh infrastructure-connected execution.",
+    "No remote execution artifacts or credentials are bundled with this candidate.",
+    "The summary is not used by CORA as proof of correctness."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "objects": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {"name": "p0c-distributed-llm", "namespace": "cora-workloads", "labels": {"app": "cora-p0c-distributed-llm"}},
+      "spec": {
+        "serviceName": "p0c-distributed-llm",
+        "replicas": 2,
+        "podManagementPolicy": "Parallel",
+        "selector": {"matchLabels": {"app": "cora-p0c-distributed-llm"}},
+        "template": {
+          "metadata": {"labels": {"app": "cora-p0c-distributed-llm"}},
+          "spec": {
+            "restartPolicy": "Always",
+            "affinity": {"podAntiAffinity": {"requiredDuringSchedulingIgnoredDuringExecution": [{"topologyKey": "kubernetes.io/hostname"}]}},
+            "containers": [{
+              "name": "trainer",
+              "image": "cora-p0c-distributed-llm:0.1.0",
+              "command": ["/bin/sh", "-c"],
+              "args": ["export RANK=\"${HOSTNAME##*-}\"; exec python3 /opt/cora/app/train.py"],
+              "env": [
+                {"name": "MASTER_ADDR", "value": "p0c-distributed-llm-0.p0c-distributed-llm.cora-workloads.svc.cluster.local"},
+                {"name": "MASTER_PORT", "value": "29500"},
+                {"name": "WORLD_SIZE", "value": "2"},
+                {"name": "TORCH_DISTRIBUTED_BACKEND", "value": "gloo"}
+              ],
+              "resources": {"requests": {"cpu": "4", "memory": "6Gi"}, "limits": {"cpu": "5", "memory": "8Gi"}},
+              "volumeMounts": [{"name": "dataset-contract", "mountPath": "/opt/cora/config", "readOnly": true}]
+            }],
+            "volumes": [{"name": "dataset-contract", "configMap": {"name": "p0c-dataset-contract"}}]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {"name": "p0c-distributed-llm", "namespace": "cora-workloads"},
+      "spec": {"clusterIP": "None", "publishNotReadyAddresses": true, "selector": {"app": "cora-p0c-distributed-llm"}, "ports": [{"name": "rendezvous", "port": 29500, "protocol": "TCP"}]}
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {"name": "p0c-distributed-llm-0", "namespace": "cora-workloads", "labels": {"app": "cora-p0c-distributed-llm"}},
+      "spec": {"nodeName": "k8s-worker1", "containers": []},
+      "status": {"phase": "Running"}
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {"name": "p0c-distributed-llm-1", "namespace": "cora-workloads", "labels": {"app": "cora-p0c-distributed-llm"}},
+      "spec": {"nodeName": "k8s-worker2", "containers": []},
+      "status": {"phase": "Running"}
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {"name": "p0c-dataset-contract", "namespace": "cora-workloads"},
+      "data": {"dataset_record_count": "257", "dataset_sha256": "bdc3c6c89fee4b264eadb61d459712757a7635b48999ed149b84db944560b064"}
+    }
+  ]
+}

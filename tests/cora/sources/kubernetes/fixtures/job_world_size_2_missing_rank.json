@@ -1,0 +1,6 @@
+{
+  "objects": [
+    {"apiVersion": "batch/v1", "kind": "Job", "metadata": {"name": "world-size-only", "namespace": "test", "labels": {"app": "world-size-only"}}, "spec": {"template": {"metadata": {"labels": {"app": "world-size-only"}}, "spec": {"restartPolicy": "Never", "containers": [{"name": "worker", "image": "example/worker:1", "env": [{"name": "WORLD_SIZE", "value": "2"}]}]}}}},
+    {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": "world-size-only-pod", "namespace": "test", "labels": {"app": "world-size-only"}}, "spec": {"nodeName": "worker-a", "containers": []}, "status": {"phase": "Succeeded"}}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cora.example/evaluation/assignment_manifest.schema.json",
+  "title": "CORA deterministic worker assignment metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assignment_version", "input_manifest_hash", "worker_count", "worker_index", "item_ids", "assignment_hash"],
+  "properties": {
+    "assignment_version": {"type": "string", "minLength": 1},
+    "input_manifest_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "worker_count": {"type": "integer", "minimum": 1},
+    "worker_index": {"type": "integer", "minimum": 0},
+    "item_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "assignment_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

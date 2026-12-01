@@ -1,0 +1,49 @@
+target_id: generic-batch-hpc
+profile_source: DECLARED_BY_OPERATOR
+verification_status: DECLARED_NOT_LIVE_VERIFIED
+platform_family: GENERIC_HPC
+
+scheduler:
+  kind: BATCH
+  independent_units_supported: true
+  coordinated_multi_rank_supported: true
+
+container_runtime:
+  kind: OCI
+  accepted_formats:
+    - OCI
+  conversion_supported: false
+
+storage:
+  shared_filesystem_kind: POSIX_SHARED
+  shared_filesystem_available: true
+
+networking:
+  inter_task_networking: true
+  rendezvous_support: true
+
+parallelism:
+  independent_units: true
+  coordinated_multi_rank: true
+  single_allocation_internal_workers: true
+
+collectives:
+  supported: true
+  known_backends_or_launch_modes:
+    - GENERIC_COLLECTIVE
+
+artifact_access:
+  public_fetch: true
+  shared_reference: true
+  private_staging: true
+
+cpu_supported: true
+gpu_supported: null
+memory_capacity: null
+memory_policy:
+  policy: UNRESOLVED
+  explicit_memory_request_required: null
+  explicit_memory_request_supported: null
+  provenance: UNKNOWN
+provider_metadata:
+  declaration_scope: synthetic generic target for tests

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cora.example/evaluation/run_record.schema.json",
+  "title": "CORA evaluation per-run evidence record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["campaign_id", "track", "semantic_class", "platform", "configuration_id", "repetition", "workload_contract_hash", "model_revision", "dataset_input_hash", "container_artifact_identity", "resource_shape", "topology", "timestamps", "application_kpis", "resource_kpis", "energy_kpis", "orchestration_kpis", "scientific_verification", "raw_evidence_paths"],
+  "properties": {
+    "campaign_id": { "type": "string" },
+    "track": { "type": "string", "enum": ["TRACK_A_RESOURCE_PARITY", "TRACK_B_NATIVE_PLATFORM"] },
+    "semantic_class": { "type": "string", "enum": ["FIXED_INDEPENDENT", "DYNAMIC_INDEPENDENT", "STATIC_COLLECTIVE"] },
+    "platform": { "type": "string", "enum": ["KUBERNETES", "MN5_SLURM"] },
+    "configuration_id": { "type": "string" },
+    "repetition": { "type": "integer", "minimum": 1 },
+    "attempt_id": { "type": "string" },
+    "attempt_status": { "type": "string", "enum": ["SUCCESS", "FAILED", "PLACEMENT_FAILED", "STARTUP_FAILED", "VERIFICATION_FAILED", "RESULT_COLLECTION_FAILED"] },
+    "workload_contract_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "model_revision": { "type": ["string", "null"] },
+    "dataset_input_hash": { "type": ["string", "null"], "pattern": "^([0-9a-f]{64})?$" },
+    "container_artifact_identity": { "type": "object" },
+    "resource_shape": { "type": "object" },
+    "topology": { "type": "object" },
+    "timestamps": {
+      "type": "object",
+      "required": ["T_submit", "T_scheduled", "T_container_start", "T_application_start", "T_application_end", "T_results_ready"],
+      "properties": {
+        "T_submit": { "type": ["string", "null"] },
+        "T_scheduled": { "type": ["string", "null"] },
+        "T_container_start": { "type": ["string", "null"] },
+        "T_application_start": { "type": ["string", "null"] },
+        "T_application_end": { "type": ["string", "null"] },
+        "T_results_ready": { "type": ["string", "null"] },
+        "comparability": { "type": "string", "enum": ["DIRECT", "TIMESTAMP_NOT_DIRECTLY_COMPARABLE", "UNKNOWN"] }
+      }
+    },
+    "application_kpis": { "type": "object" },
+    "resource_kpis": { "type": "object" },
+    "energy_kpis": { "type": "object" },
+    "orchestration_kpis": { "type": "object" },
+    "scientific_verification": { "type": "object" },
+    "raw_evidence_paths": { "type": "array", "items": { "type": "string" } },
+    "failure": { "type": ["object", "null"] }
+  }
+}

@@ -1,0 +1,64 @@
+schema_version: cora.semantic/v1
+
+workload:
+  fixture_id: P0-A
+  name: MS MARCO plus MiniLM fixed partition reference
+  semantic_class: FIXED_INDEPENDENT
+
+execution:
+  class: INDEPENDENT_PARTITIONED
+
+decomposition:
+  kind: FIXED_PARTITIONS
+  cardinality_known_before_execution: true
+  fixture_cardinality: 32
+  work_unit_identity: LOGICAL_PARTITION
+  cardinality_semantics: FIXED
+
+dependency:
+  type: INDEPENDENT
+
+coordination:
+  type: NONE
+  backend: NONE
+
+synchronization:
+  type: NONE
+
+data_distribution:
+  kind: STATIC_PARTITIONS
+
+model_distribution:
+  kind: READ_ONLY_SHARED_MODEL
+
+requirements:
+  independent_partitionability: true
+  rank_topology: false
+  coordinated_startup: false
+  collective_communication: false
+  shared_writable_storage: false
+
+completion:
+  semantics: ALL_REQUIRED_UNITS
+  description: All required logical partition results are needed for overall completion; partitions do not need simultaneous participation.
+
+failure:
+  semantics: INDEPENDENT_UNIT_FAILURE_ISOLATED
+  description: A failed logical partition does not semantically invalidate successful independent partitions.
+
+hpc_semantic_constraints:
+  independent_scheduler_units: SEMANTICALLY_FEASIBLE
+  coordinated_multi_rank_execution: NOT_REQUIRED
+
+fixture_metadata:
+  dataset: MS MARCO
+  model: MiniLM
+  passage_count: 100000
+  logical_partition_count: 32
+  passages_per_logical_partition: 3125
+  notes: The 32-partition value is an experimental fixture value, not a universal CORA constant; alternative target execution architectures remain possible.
+
+provenance:
+  classification: REFERENCE_ONLY
+  authoritative_local_paths: []
+  notes: Historical/frozen P0-A reference semantics; provenance is reference-only and is not a runtime input dependency.

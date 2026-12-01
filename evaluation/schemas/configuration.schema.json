@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cora.example/evaluation/configuration.schema.json",
+  "title": "CORA evaluation configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["campaign_id", "track", "semantic_class", "platform", "configuration_id", "scientific_contract", "resource_shape", "topology", "verification_contract"],
+  "properties": {
+    "campaign_id": { "type": "string", "const": "CORA-CROSS-PLATFORM-EVALUATION" },
+    "track": { "type": "string", "enum": ["TRACK_A_RESOURCE_PARITY", "TRACK_B_NATIVE_PLATFORM"] },
+    "semantic_class": { "type": "string", "enum": ["FIXED_INDEPENDENT", "DYNAMIC_INDEPENDENT", "STATIC_COLLECTIVE"] },
+    "platform": { "type": "string", "enum": ["KUBERNETES", "MN5_SLURM"] },
+    "configuration_id": { "type": "string", "minLength": 1 },
+    "scientific_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_id", "contract_hash", "model_revision", "input_hash", "seed", "verifier_id"],
+      "properties": {
+        "contract_id": { "type": "string" },
+        "contract_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "model_revision": { "type": ["string", "null"] },
+        "input_hash": { "type": ["string", "null"], "pattern": "^([0-9a-f]{64})?$" },
+        "seed": { "type": ["integer", "null"] },
+        "verifier_id": { "type": "string" }
+      }
+    },
+    "resource_shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_cpu_per_unit", "requested_memory_per_unit", "threads_per_unit"],
+      "properties": {
+        "requested_cpu_per_unit": { "type": "number", "exclusiveMinimum": 0 },
+        "requested_memory_per_unit": { "type": ["string", "null"] },
+        "threads_per_unit": { "type": "integer", "minimum": 1 },
+        "limits": { "type": "object" }
+      }
+    },
+    "topology": { "type": "object" },
+    "verification_contract": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["DESIGN_ONLY", "READY", "BLOCKED"] }
+  }
+}

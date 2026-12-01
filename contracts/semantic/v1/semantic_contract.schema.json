@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cora.example/schema/semantic-contract/v1",
+  "title": "CORA Semantic Contract v1",
+  "description": "Platform-neutral semantic ground truth for a frozen workload fixture.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workload",
+    "execution",
+    "decomposition",
+    "dependency",
+    "coordination",
+    "synchronization",
+    "data_distribution",
+    "model_distribution",
+    "requirements",
+    "completion",
+    "failure",
+    "hpc_semantic_constraints",
+    "fixture_metadata",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "cora.semantic/v1"
+    },
+    "workload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixture_id", "name", "semantic_class"],
+      "properties": {
+        "fixture_id": {
+          "type": "string",
+          "enum": ["P0-A", "P0-B", "P0-C"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "semantic_class": {
+          "type": "string",
+          "enum": ["FIXED_INDEPENDENT", "DYNAMIC_INDEPENDENT", "STATIC_COLLECTIVE"]
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class"],
+      "properties": {
+        "class": {
+          "type": "string",
+          "enum": ["INDEPENDENT_PARTITIONED", "DYNAMIC_ITEM_PROCESSING", "DISTRIBUTED_TRAINING"]
+        }
+      }
+    },
+    "decomposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "cardinality_known_before_execution",
+        "fixture_cardinality",
+        "work_unit_identity",
+        "cardinality_semantics"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["FIXED_PARTITIONS", "DYNAMIC_ITEMS", "RANK_TOPOLOGY"]
+        },
+        "cardinality_known_before_execution": {
+          "type": "boolean"
+        },
+        "fixture_cardinality": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "work_unit_identity": {
+          "type": "string",
+          "enum": ["LOGICAL_PARTITION", "RUNTIME_ITEM", "RANK"]
+        },
+        "cardinality_semantics": {
+          "type": "string",
+          "enum": ["FIXED", "INTRINSICALLY_DYNAMIC", "TOPOLOGY_FIXTURE"]
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["INDEPENDENT", "DEPENDENT"]
+        }
+      }
+    },
+    "coordination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "backend"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["NONE", "COLLECTIVE"]
+        },
+        "backend": {
+          "type": "string",
+          "enum": ["NONE", "GLOO"]
+        }
+      }
+    },
+    "synchronization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["NONE", "STEP_SYNCHRONIZED"]
+        }
+      }
+    },
+    "data_distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["STATIC_PARTITIONS", "DYNAMIC_ITEM_STREAM", "DISTRIBUTED_SAMPLER"]
+        }
+      }
+    },
+    "model_distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["READ_ONLY_SHARED_MODEL", "REPLICATED_DISTRIBUTED_MODEL"]
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "independent_partitionability",
+        "rank_topology",
+        "coordinated_startup",
+        "collective_communication",
+        "shared_writable_storage"
+      ],
+      "properties": {
+        "independent_partitionability": {
+          "type": "boolean"
+        },
+        "rank_topology": {
+          "type": "boolean"
+        },
+        "coordinated_startup": {
+          "type": "boolean"
+        },
+        "collective_communication": {
+          "type": "boolean"
+        },
+        "shared_writable_storage": {
+          "type": "boolean"
+        }
+      }
+    },
+    "completion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semantics"],
+      "properties": {
+        "semantics": {
+          "type": "string",
+          "enum": ["ALL_REQUIRED_UNITS", "ALL_RUNTIME_ITEMS", "COORDINATED_TRAINING_RUN"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["semantics"],
+      "properties": {
+        "semantics": {
+          "type": "string",
+          "enum": ["INDEPENDENT_UNIT_FAILURE_ISOLATED", "COORDINATED_RUN_INVALIDATED"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "hpc_semantic_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["independent_scheduler_units", "coordinated_multi_rank_execution"],
+      "properties": {
+        "independent_scheduler_units": {
+          "type": "string",
+          "enum": ["SEMANTICALLY_FEASIBLE", "SEMANTICALLY_INFEASIBLE"]
+        },
+        "coordinated_multi_rank_execution": {
+          "type": "string",
+          "enum": ["REQUIRED", "NOT_REQUIRED"]
+        }
+      }
+    },
+    "fixture_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dataset": {"type": "string"},
+        "model": {"type": "string"},
+        "model_revision": {"type": "string"},
+        "passage_count": {"type": "integer", "minimum": 1},
+        "logical_partition_count": {"type": "integer", "minimum": 1},
+        "passages_per_logical_partition": {"type": "integer", "minimum": 1},
+        "observed_runtime_cardinalities": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1
+        },
+        "world_size_fixture": {"type": "integer", "minimum": 1},
+        "training_steps_fixture": {"type": "integer", "minimum": 1},
+        "dataset_record_count": {"type": "integer", "minimum": 1},
+        "generation_seed": {"type": "integer"},
+        "notes": {"type": "string"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "authoritative_local_paths", "notes"],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": ["AUTHORITATIVE_FROZEN", "REFERENCE_ONLY"]
+        },
+        "authoritative_local_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(docs/|evidence/)"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

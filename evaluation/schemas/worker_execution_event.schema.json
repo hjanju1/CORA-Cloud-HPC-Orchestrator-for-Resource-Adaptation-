@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloud-hpc.example.invalid/schemas/worker-execution-event-v1.json",
+  "title": "CORA worker execution event",
+  "description": "Canonical worker event. Kubernetes Job UID is optional control-plane provenance.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "event_type",
+    "timestamp_utc",
+    "execution_id",
+    "workload_contract_hash",
+    "metadata"
+  ],
+  "properties": {
+    "event_type": {"type": "string"},
+    "timestamp_utc": {"type": "string"},
+    "execution_id": {"type": "string"},
+    "workload_contract_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "partition_id",
+        "shard_id",
+        "job_name",
+        "pod_name",
+        "pod_uid",
+        "worker",
+        "exit_code",
+        "result_path"
+      ],
+      "properties": {
+        "partition_id": {"type": "integer"},
+        "shard_id": {"type": "string"},
+        "job_name": {"type": "string"},
+        "job_uid": {
+          "type": "string",
+          "minLength": 1,
+          "$comment": "Optional only; must be authoritative when supplied. Never synthesize."
+        },
+        "pod_name": {"type": "string"},
+        "pod_uid": {"type": "string"},
+        "worker": {"type": "string"},
+        "worker_index": {"type": "integer"},
+        "node": {"type": "string"},
+        "exit_code": {"type": "integer"},
+        "result_path": {"type": "string"}
+      }
+    }
+  }
+}

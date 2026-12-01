@@ -1,0 +1,117 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: p0c-distributed-llm
+  namespace: cora-live-demo
+  labels:
+    app: cora-p0c-distributed-llm
+spec:
+  serviceName: p0c-distributed-llm
+  replicas: 2
+  podManagementPolicy: Parallel
+  updateStrategy:
+    type: OnDelete
+  selector:
+    matchLabels:
+      app: cora-p0c-distributed-llm
+  template:
+    metadata:
+      labels:
+        app: cora-p0c-distributed-llm
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchExpressions:
+                  - key: app
+                    operator: In
+                    values:
+                      - cora-p0c-distributed-llm
+              topologyKey: kubernetes.io/hostname
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: NotIn
+                    values:
+                      - k8s-master
+      containers:
+        - name: trainer
+          image: docker.io/library/cora-p0c-distributed-llm:0.1.0
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -c
+          args:
+            - >-
+              export RANK="${HOSTNAME##*-}";
+              exec python3 /opt/cora/app/train.py
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: KUBERNETES_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: MASTER_ADDR
+              value: p0c-distributed-llm-0.p0c-distributed-llm.cora-live-demo.svc.cluster.local
+            - name: MASTER_PORT
+              value: "29500"
+            - name: WORLD_SIZE
+              value: "2"
+            - name: TORCH_DISTRIBUTED_BACKEND
+              value: gloo
+            - name: MAX_STEPS
+              value: "12"
+            - name: MICRO_BATCH_SIZE
+              value: "1"
+            - name: SEQUENCE_LENGTH
+              value: "128"
+            - name: CPU_THREADS
+              value: "4"
+            - name: DIST_TIMEOUT_SECONDS
+              value: "120"
+            - name: HOLD_SECONDS
+              value: "3600"
+          ports:
+            - name: rendezvous
+              containerPort: 29500
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "4"
+              memory: 6Gi
+            limits:
+              cpu: "5"
+              memory: 8Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: output
+              mountPath: /outputs
+            - name: tmp
+              mountPath: /tmp
+            - name: dataset-contract
+              mountPath: /opt/cora/config
+              readOnly: true
+      volumes:
+        - name: output
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+        - name: dataset-contract
+          configMap:
+            name: p0c-dataset-contract

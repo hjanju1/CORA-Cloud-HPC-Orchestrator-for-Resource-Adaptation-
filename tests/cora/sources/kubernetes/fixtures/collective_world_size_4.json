@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {"name": "collective-four", "namespace": "test", "labels": {"app": "collective-four"}},
+      "spec": {
+        "serviceName": "collective-four",
+        "replicas": 4,
+        "podManagementPolicy": "Parallel",
+        "selector": {"matchLabels": {"app": "collective-four"}},
+        "template": {
+          "metadata": {"labels": {"app": "collective-four"}},
+          "spec": {
+            "containers": [{
+              "name": "trainer",
+              "image": "example/trainer:1",
+              "args": ["export RANK=ordinal; python train"],
+              "env": [
+                {"name": "MASTER_ADDR", "value": "collective-four-0"},
+                {"name": "MASTER_PORT", "value": "29500"},
+                {"name": "WORLD_SIZE", "value": "4"},
+                {"name": "BACKEND", "value": "gloo"},
+                {"name": "SYNC_MODE", "value": "STEP_SYNCHRONIZED"},
+                {"name": "DATA_SAMPLER", "value": "DISTRIBUTED_SAMPLER"},
+                {"name": "MODEL_DISTRIBUTION", "value": "REPLICATED_DISTRIBUTED_MODEL"}
+              ]
+            }]
+          }
+        }
+      }
+    },
+    {"apiVersion": "v1", "kind": "Service", "metadata": {"name": "collective-four", "namespace": "test"}, "spec": {"clusterIP": "None", "publishNotReadyAddresses": true, "selector": {"app": "collective-four"}}},
+    {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": "collective-four-0", "namespace": "test", "labels": {"app": "collective-four"}}, "spec": {"nodeName": "worker-a", "containers": []}, "status": {"phase": "Running"}},
+    {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": "collective-four-1", "namespace": "test", "labels": {"app": "collective-four"}}, "spec": {"nodeName": "worker-b", "containers": []}, "status": {"phase": "Running"}},
+    {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": "collective-four-2", "namespace": "test", "labels": {"app": "collective-four"}}, "spec": {"nodeName": "worker-c", "containers": []}, "status": {"phase": "Running"}},
+    {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": "collective-four-3", "namespace": "test", "labels": {"app": "collective-four"}}, "spec": {"nodeName": "worker-d", "containers": []}, "status": {"phase": "Running"}}
+  ]
+}

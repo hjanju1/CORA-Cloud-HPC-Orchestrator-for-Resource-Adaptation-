@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cora.example/evaluation/orchestration_metrics.schema.json",
+  "title": "CORA normalized orchestration metrics",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["orchestration_object_count", "worker_count", "scheduling_unit_count", "startup_failure_count", "retry_count", "failed_unit_count", "placement_failure_count", "translation_step_count", "native_objects"],
+  "properties": {
+    "orchestration_object_count": {"type": "integer", "minimum": 0},
+    "worker_count": {"type": "integer", "minimum": 0},
+    "scheduling_unit_count": {"type": "integer", "minimum": 0},
+    "startup_failure_count": {"type": "integer", "minimum": 0},
+    "retry_count": {"type": "integer", "minimum": 0},
+    "failed_unit_count": {"type": "integer", "minimum": 0},
+    "placement_failure_count": {"type": "integer", "minimum": 0},
+    "translation_step_count": {"type": "integer", "minimum": 0},
+    "native_objects": {"type": "array", "items": {"type": "object"}}
+  }
+}

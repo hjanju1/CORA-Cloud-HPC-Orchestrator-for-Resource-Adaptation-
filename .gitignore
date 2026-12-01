@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+.venv-cora-live/
+.toolchains/
+
+# Local configuration / secrets
+.env
+.env.*
+!.env.example
+
+# Model / ML caches
+.cache/
+huggingface/
+models/cache/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Temporary files
+*.tmp
+*.swp
+.cora-operator.env
+operator-artifacts/
+
+# Generated local run and report state
+.active-run
+demo/live/.active-run
+demo/live/runs/
+reports/
+*.sif
+*.tar
+*.tar.gz

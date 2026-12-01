@@ -1,0 +1,66 @@
+schema_version: cora.semantic/v1
+
+workload:
+  fixture_id: P0-B
+  name: Dynamic LLM batch inference
+  semantic_class: DYNAMIC_INDEPENDENT
+
+execution:
+  class: DYNAMIC_ITEM_PROCESSING
+
+decomposition:
+  kind: DYNAMIC_ITEMS
+  cardinality_known_before_execution: false
+  fixture_cardinality: null
+  work_unit_identity: RUNTIME_ITEM
+  cardinality_semantics: INTRINSICALLY_DYNAMIC
+
+dependency:
+  type: INDEPENDENT
+
+coordination:
+  type: NONE
+  backend: NONE
+
+synchronization:
+  type: NONE
+
+data_distribution:
+  kind: DYNAMIC_ITEM_STREAM
+
+model_distribution:
+  kind: READ_ONLY_SHARED_MODEL
+
+requirements:
+  independent_partitionability: true
+  rank_topology: false
+  coordinated_startup: false
+  collective_communication: false
+  shared_writable_storage: false
+
+completion:
+  semantics: ALL_RUNTIME_ITEMS
+  description: Overall completion requires all runtime prompts/items to be processed; batching is an execution optimization, not semantic dependence.
+
+failure:
+  semantics: INDEPENDENT_UNIT_FAILURE_ISOLATED
+  description: A failed prompt/item does not semantically invalidate successful independent items.
+
+hpc_semantic_constraints:
+  independent_scheduler_units: SEMANTICALLY_FEASIBLE
+  coordinated_multi_rank_execution: NOT_REQUIRED
+
+fixture_metadata:
+  dataset: Private/local prompt fixture
+  model: Frozen read-only inference model
+  observed_runtime_cardinalities:
+    - 137
+    - 7
+  notes: Runtime item count is flexible and is not an intrinsic fixed logical-shard count; observed 137 and 7 prompt runs are fixture instances only.
+
+provenance:
+  classification: AUTHORITATIVE_FROZEN
+  authoritative_local_paths:
+    - docs/handovers/P0-B_LLM_INFERENCE_HANDOVER.md
+    - evidence/p0b/20261026T102148Z/
+  notes: Frozen P0-B independent inference semantics. No historical repository is a runtime dependency.

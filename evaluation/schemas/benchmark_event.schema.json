@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cora.example/evaluation/benchmark_event.schema.json",
+  "title": "CORA normalized benchmark event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["campaign_id", "track", "semantic_class", "configuration_id", "platform", "repetition", "event_type", "timestamp_utc", "monotonic_ns", "source", "workload_contract_hash", "execution_id", "metadata"],
+  "properties": {
+    "campaign_id": {"type": "string", "minLength": 1},
+    "track": {"type": "string", "enum": ["TRACK_A_RESOURCE_PARITY", "TRACK_B_NATIVE_PLATFORM"]},
+    "semantic_class": {"type": "string", "enum": ["FIXED_INDEPENDENT", "DYNAMIC_INDEPENDENT", "STATIC_COLLECTIVE"]},
+    "configuration_id": {"type": "string", "minLength": 1},
+    "platform": {"type": "string", "enum": ["KUBERNETES", "MN5_SLURM", "SYNTHETIC"]},
+    "repetition": {"type": "integer", "minimum": 1},
+    "event_type": {"type": "string", "minLength": 1},
+    "timestamp_utc": {"type": "string", "format": "date-time"},
+    "monotonic_ns": {"type": ["integer", "null"], "minimum": 0},
+    "source": {"type": "string", "minLength": 1},
+    "workload_contract_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "execution_id": {"type": "string", "minLength": 1},
+    "metadata": {"type": "object"}
+  }
+}

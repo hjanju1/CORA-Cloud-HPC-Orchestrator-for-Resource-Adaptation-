@@ -1,0 +1,68 @@
+schema_version: cora.semantic/v1
+
+workload:
+  fixture_id: P0-C
+  name: Distributed LLM training
+  semantic_class: STATIC_COLLECTIVE
+
+execution:
+  class: DISTRIBUTED_TRAINING
+
+decomposition:
+  kind: RANK_TOPOLOGY
+  cardinality_known_before_execution: true
+  fixture_cardinality: 2
+  work_unit_identity: RANK
+  cardinality_semantics: TOPOLOGY_FIXTURE
+
+dependency:
+  type: DEPENDENT
+
+coordination:
+  type: COLLECTIVE
+  backend: GLOO
+
+synchronization:
+  type: STEP_SYNCHRONIZED
+
+data_distribution:
+  kind: DISTRIBUTED_SAMPLER
+
+model_distribution:
+  kind: REPLICATED_DISTRIBUTED_MODEL
+
+requirements:
+  independent_partitionability: false
+  rank_topology: true
+  coordinated_startup: true
+  collective_communication: true
+  shared_writable_storage: false
+
+completion:
+  semantics: COORDINATED_TRAINING_RUN
+  description: Coordinated distributed execution must complete as one semantic training run with all required ranks participating.
+
+failure:
+  semantics: COORDINATED_RUN_INVALIDATED
+  description: Loss or unavailability of a required rank invalidates the coordinated run; peer absence prevents independent training completion.
+
+hpc_semantic_constraints:
+  independent_scheduler_units: SEMANTICALLY_INFEASIBLE
+  coordinated_multi_rank_execution: REQUIRED
+
+fixture_metadata:
+  dataset: sample_train_257.jsonl
+  model: HuggingFaceTB/SmolLM2-135M
+  model_revision: 93efa2f097d58c2a74874c7e644dbc9b0cee75a2
+  world_size_fixture: 2
+  training_steps_fixture: 12
+  dataset_record_count: 257
+  generation_seed: 20261026
+  notes: World size 2 is an experimental fixture value, not a universal CORA constant; rank topology and coordinated participation are the semantic requirements.
+
+provenance:
+  classification: AUTHORITATIVE_FROZEN
+  authoritative_local_paths:
+    - docs/handovers/P0-C_DISTRIBUTED_LLM_HANDOVER.md
+    - evidence/p0c/20261026T121841Z/
+  notes: Frozen P0-C collective training semantics, including direct synchronization and peer-dependency evidence.

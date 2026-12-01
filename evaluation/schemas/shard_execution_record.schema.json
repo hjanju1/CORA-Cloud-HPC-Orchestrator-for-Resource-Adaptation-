@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloud-hpc.example.invalid/schemas/shard-execution-record-v1.json",
+  "title": "CORA cross-platform shard execution record",
+  "description": "Scientific shard record with optional Kubernetes-only provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "shard_id",
+    "job_name",
+    "worker",
+    "start_time",
+    "finish_time",
+    "exit_code",
+    "result_path",
+    "result_hashes",
+    "verification_status",
+    "retry_status"
+  ],
+  "properties": {
+    "shard_id": {"type": "string", "minLength": 1},
+    "partition_id": {"type": "integer", "minimum": 0},
+    "job_name": {"type": "string", "minLength": 1},
+    "job_uid": {
+      "type": "string",
+      "minLength": 1,
+      "$comment": "Optional authoritative Kubernetes Job metadata; never synthesized."
+    },
+    "pod_name": {"type": ["string", "null"], "minLength": 1},
+    "pod_uid": {"type": ["string", "null"], "minLength": 1},
+    "worker": {"type": "string", "minLength": 1},
+    "submit_time": {"type": ["string", "null"]},
+    "schedule_time": {"type": ["string", "null"]},
+    "start_time": {"type": "string", "minLength": 1},
+    "finish_time": {"type": "string", "minLength": 1},
+    "exit_code": {"type": "integer", "minimum": 0},
+    "result_path": {"type": "string", "minLength": 1},
+    "result_hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest_sha256", "matrix_sha256", "pid_map_sha256"],
+      "properties": {
+        "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "matrix_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "pid_map_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "verification_status": {"const": "PASS"},
+    "retry_status": {"enum": ["NOT_REQUIRED", "SUCCEEDED_AFTER_RETRY"]}
+  }
+}

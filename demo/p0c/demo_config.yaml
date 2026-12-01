@@ -1,0 +1,18 @@
+schema_version: cora.p0c-demo/v1
+workload_family: coordinated_collective_multi_rank
+source_workload: contracts/semantic/v1/p0c_distributed_llm_training.yaml
+default_replay_run: null
+default_replay_mode: offline_guided_rehearsal
+report_visibility: PUBLIC_REDACTED
+hold_policy_for_fresh_demo: DEMO_NO_HOLD
+hold_seconds_for_fresh_demo: 0
+fresh_demo_requires:
+  - new_run_id
+  - new_execution_specification
+  - new_human_execution_authorization
+  - independent_scientific_verification
+safety:
+  automatic_approval: false
+  automatic_submission: false
+  kubernetes_mutation_in_replay: false
+  remote_mutation_in_replay: false

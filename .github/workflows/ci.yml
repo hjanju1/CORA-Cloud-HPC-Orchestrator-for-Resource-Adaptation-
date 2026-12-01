@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install audited Python 3.11 dependency lock
+        run: python -m pip install --require-hashes -r requirements-py311.lock
+
+      - name: Install CORA without dependency resolution
+        run: python -m pip install --no-deps .
+
+      - name: Check dependency consistency
+        run: python -m pip check
+
+      - name: Compile Python sources
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m compileall -q src tests
+
+      - name: Check shell syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            bash -n "$file"
+          done < <(find . -type f -name '*.sh' -print0)
+
+      - name: Run offline test suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m pytest -q -p no:cacheprovider
+
+      - name: Verify documentation entry points
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f README.md
+          test -f docs/index.md
+          test -f docs/architecture.md
+          test -f docs/installation.md
+          test -f docs/quickstart.md
+          test -f docs/evidence/index.md
+          test -f docs/evidence/p0c/comparison/comparison.html
+
+      - name: Scan for obvious credential material
+        shell: bash
+        run: |
+          set -euo pipefail
+          if rg -n --hidden \
+            --glob '!.git/**' \
+            --glob '!*.lock' \
+            '(BEGIN (RSA|OPENSSH|EC|DSA) PRIVATE KEY|gh[pousr]_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[0-9A-Za-z-]{20,})' .; then
+            echo 'Potential credential material detected' >&2
+            exit 1
+          fi
+
+      - name: Reject symlinks in the release tree
+        shell: bash
+        run: test -z "$(find . -type l -print -quit)"

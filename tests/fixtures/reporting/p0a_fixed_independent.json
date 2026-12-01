@@ -1,0 +1,16 @@
+{
+  "workload_family": "FIXED_INDEPENDENT",
+  "source_snapshot": {
+    "source_platform": "kubernetes",
+    "namespace_or_scope": "fixture-p0a",
+    "workload_identity": "indexed-job",
+    "execution_objects": [],
+    "resource_requests": {"worker/cpu": "2", "worker/memory": "2Gi"},
+    "resource_limits": {"worker/cpu": "2", "worker/memory": "2Gi"},
+    "parallelism_hints": {"decomposition_kind": "FIXED_INDEPENDENT", "fixture_or_observed_cardinality": 8}
+  },
+  "semantic_descriptor": {"decomposition": "FIXED_INDEPENDENT", "collective_requirement": false},
+  "candidate": {"candidate_family": "FIXED_INDEPENDENT", "candidate_id": "fixture-p0a-array"},
+  "target_plan": {"nodes": 1, "tasks": 8, "tasks_per_node": 8, "cpus_per_task": 2, "scheduler_parallelism": "ARRAY"},
+  "execution_result": {"status": "UNVERIFIED"}
+}

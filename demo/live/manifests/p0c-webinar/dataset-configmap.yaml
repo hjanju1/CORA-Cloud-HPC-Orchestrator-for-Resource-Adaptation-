@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: p0c-dataset-contract
+  namespace: cora-live-demo
+  labels:
+    app: cora-p0c-distributed-llm
+data:
+  dataset_filename: sample_train_257.jsonl
+  dataset_record_count: "257"
+  dataset_generation_seed: "20261026"
+  dataset_sha256: bdc3c6c89fee4b264eadb61d459712757a7635b48999ed149b84db944560b064
+  model_revision: 93efa2f097d58c2a74874c7e644dbc9b0cee75a2

@@ -1,0 +1,52 @@
+target_id: mn5
+profile_source: DECLARED_BY_OPERATOR
+verification_status: DECLARED_NOT_LIVE_VERIFIED
+platform_family: HPC
+
+scheduler:
+  kind: SLURM
+  independent_units_supported: true
+  coordinated_multi_rank_supported: true
+
+container_runtime:
+  kind: SINGULARITY_CE
+  accepted_formats:
+    - SIF
+  conversion_supported: true
+
+storage:
+  shared_filesystem_kind: GPFS
+  shared_filesystem_available: true
+
+networking:
+  inter_task_networking: true
+  rendezvous_support: true
+
+parallelism:
+  independent_units: true
+  coordinated_multi_rank: true
+  single_allocation_internal_workers: true
+
+collectives:
+  supported: true
+  known_backends_or_launch_modes:
+    - MPI
+    - GLOO
+    - NCCL
+
+artifact_access:
+  public_fetch: true
+  shared_reference: true
+  private_staging: true
+
+cpu_supported: true
+gpu_supported: null
+memory_capacity: null
+memory_policy:
+  policy: CPU_DERIVED
+  memory_per_requested_cpu_gb: 2.0
+  explicit_memory_request_required: false
+  explicit_memory_request_supported: false
+  provenance: OPERATOR_DECLARED_SITE_POLICY
+provider_metadata:
+  declaration_scope: source-independent operator profile
