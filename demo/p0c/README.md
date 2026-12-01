@@ -21,9 +21,7 @@ workflow rehearsal, not a scientific execution certificate.
 The webinar source audit recorded a successful coordinated two-rank P0-C
 execution with completed scheduler status, passing scientific synchronization
 checks, and final CORA certification in a later append-only report revision.
-An earlier report revision failed because the scheduler status parser confused
-`ReqNodeList=(null)` with the allocated `NodeList`; it did not indicate a
-failed workload. Per-file artifact hashes are preserved in the historical
+Per-file artifact hashes are preserved in the historical
 evidence, while raw output bytes are intentionally not bundled here. Only this
 sanitized summary is retained in the candidate; private run directories,
 remote paths, credentials, and container bytes are excluded.
