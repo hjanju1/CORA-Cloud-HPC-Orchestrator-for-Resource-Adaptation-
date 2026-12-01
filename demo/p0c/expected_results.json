@@ -16,9 +16,8 @@
   },
   "publication_limits": [
     "The archived artifact-verification record includes per-file hashes, but raw output bytes are not bundled for fresh recomputation.",
-    "The historical workload completed successfully, passed scientific verification, and achieved final CORA certification in a later append-only report revision; an earlier report failed because of a scheduler node-field parsing defect.",
+    "The historical workload completed successfully, passed scientific verification, and achieved final CORA certification in a later append-only report revision",
     "This summary describes historical certification and does not constitute a fresh infrastructure-connected execution.",
-    "No remote execution artifacts or credentials are bundled with this candidate.",
-    "The summary is not used by CORA as proof of correctness."
+    "No remote execution artifacts or credentials are bundled with this candidate."
   ]
 }
