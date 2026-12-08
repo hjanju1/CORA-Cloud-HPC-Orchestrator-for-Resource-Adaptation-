@@ -1,241 +1,140 @@
 # CORA — Cloud–HPC Orchestrator for Resource Adaptation
 
-**CORA** is an evidence-backed orchestration framework for adapting observed
-workloads to target-native execution architectures. It makes workload meaning,
-resource feasibility, artifact identity, execution authorization, and
-scientific verification explicit across the Cloud–HPC boundary.
+CORA is an evidence-backed framework developed within the MINERVA project at
+Barcelona Supercomputing Center for adapting cloud-native computational
+workloads to target-native HPC execution. It addresses the part that simple
+syntax translation misses: a Kubernetes object describes infrastructure shape,
+but not necessarily application semantics, resource feasibility, data and
+artifact identity, scheduler policy, or scientific correctness.
 
-This repository is the **core-first v0.1.0** dissemination snapshot. It
-publishes the workload-agnostic framework, semantic contracts, planning and
-governance paths, artifact adaptation interfaces, Slurm provider code, offline
-evidence workflow, tests, manuals, and sanitized historical evidence. The
-executable P0-B and P0-C application/container environments are deliberately
-deferred because their third-party ML stacks require separate security
-remediation and genuine local workload qualification.
+CORA therefore combines:
 
-> **Claim boundary.** The historical P0-C demonstration was completed,
-> scientifically verified, and finally certified in a later append-only report
-> revision (`r002`). The published core release has been validated offline; it
-> has not undergone a fresh infrastructure-connected P0-C run. P0-A and P0-B
-> have no equivalent live certification claim.
+- semantic workload discovery and characterization, including dependency,
+  coordination, rank, ownership, communication, and completion requirements;
+- resource-aware mapping from workload meaning to feasible target allocations,
+  partitions, topology, runtime, storage, and artifact plans;
+- explicit cloud-to-HPC adaptation across Kubernetes, OCI/SIF, and Slurm
+  boundaries; and
+- governed execution with human approvals, immutable evidence bindings,
+  scheduler reconciliation, scientific verification, and certification.
 
-## Getting Started
+It is not a Kubernetes YAML-to-Slurm converter. CORA preserves the meaning and
+identity of the workload while making uncertainty and policy blockers visible;
+it does not claim transparent Pod migration, process-state transfer,
+checkpoint continuation, or automatic execution authorization.
 
-Use this path when setting up CORA for the first time. The deterministic
-starter workload is a Kubernetes learning example; it is deliberately separate
-from the historical P0-C scientific demonstration.
+> **Scientific claim boundary.** The historical P0-C demonstration was
+> completed, scientifically verified, and finally certified in append-only
+> report revision `r002`. The current public core release is validated through
+> offline tests and rehearsal; it does not claim a fresh infrastructure-connected
+> P0-C run. P0-A and P0-B have no equivalent live certification claim.
 
-1. [Prepare Kubernetes](docs/kubernetes_setup.md): install workstation tools,
-   select an existing context or create an isolated kind lab, validate TLS and
-   read-only RBAC, and inspect the controller, Pods, and nodes.
-2. [Deploy and verify the starter workload](examples/starter_deterministic/README.md):
-   apply the public-safe manifests and independently check the deterministic
-   result.
-3. [Install CORA](docs/installation.md): create the Python 3.11 environment,
-   install the hash-pinned dependencies, run regression tests, and verify the
-   CLI.
-4. [Configure cloud and HPC access](docs/configuration.md): use the implemented
-   variable names for Kubernetes, the MN5/Slurm profile, artifacts, and run
-   state. Keep populated local configuration ignored.
-5. [Follow the exact webinar command runbook](demo/p0c/runbook/README.md):
-   inspect the recovered 46-command sequence and its approval boundaries.
-6. [Run offline and live checks](docs/installation.md#9-live-dry-run-boundaries):
-   use the offline rehearsal and safe command dry-run; perform live checks only
-   with site approval and current evidence.
-7. [Verify scientific results](docs/result_verification.md): distinguish
-   scheduler completion, application checks, artifact integrity, and
-   certification.
-8. [Read the expanded best-practices guide](docs/manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.md):
-   use the synchronized [Word](docs/manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.docx)
-   and [PDF](docs/manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.pdf)
-   versions when preparing a review or training session.
+<p align="center">
+  <a href="#architecture">Architecture</a> ·
+  <a href="#cora-in-action--demonstration-videos">Demonstrations</a> ·
+  <a href="#getting-started--installation">Getting started</a> ·
+  <a href="#run-cora--main-runner">Run CORA</a> ·
+  <a href="#scientific-validation-and-interactive-evidence">Evidence</a>
+</p>
 
-## Navigate the project
+## Architecture
 
-- [Scientific motivation and contribution](#scientific-motivation-and-contribution)
-- [Six-plane architecture](#six-plane-architecture)
-- [End-to-end orchestration](#end-to-end-cloudhpc-orchestration)
-- [Workload-family validation matrix](#workload-family-validation-matrix)
-- [CORA in Action — End-to-End P0-C Scientific Demonstration](#cora-in-action--end-to-end-p0-c-scientific-demonstration)
-- [Installation and offline demonstration](#installation-and-offline-demonstration)
-- [Getting Started](#getting-started)
-- [Technical documentation and best practices](#technical-documentation-and-best-practices)
-- [Scientific evidence and reproducibility](#scientific-evidence-and-reproducibility)
-- [Webinar and multimedia materials](#webinar-and-multimedia-materials)
-- [Citation, attribution, license, and roadmap](#citation-attribution-license-and-roadmap)
+<p align="center">
+  <img src="docs/assets/graphics/cora-six-plane-architecture.svg" alt="CORA six-plane architecture: observation, semantics, planning, artifact adaptation, governed provider execution, and verification and evidence" width="1000">
+</p>
 
-## Scientific motivation and contribution
+CORA separates six planes so that a source observation, a semantic conclusion,
+a resource candidate, an artifact action, and a scientific result cannot be
+silently treated as the same fact:
 
-Cloud and HPC platforms expose different scheduling, storage, networking,
-container, and identity contracts. A workload that appears portable at the
-process or container level can still be semantically incompatible with a
-target system: independent work may require dynamic ownership, or a
-multi-process training job may require coordinated startup, rank topology,
-collective communication, and synchronized completion.
-
-CORA contributes a governed translation pipeline that keeps those distinctions
-auditable:
-
-1. observe the source workload without treating infrastructure shape as
-   application meaning;
-2. characterize semantics in a typed `WorkloadIR`;
-3. compare requirements with target capability passports and generate feasible
-   resource and partition candidates;
-4. resolve, translate, stage, and verify target artifacts;
-5. separate candidate selection, exact-hash approval, action authorization,
-   and provider-native execution; and
-6. bind scientific outputs, provenance, hashes, and limitations into an
-   evidence record suitable for review.
-
-The framework does not claim transparent Pod migration, process-state
-transfer, checkpoint continuation, or active Pod movement. It performs an
-explicit, evidence-bound adaptation to a target-native execution model.
-
-## Six-plane architecture
-
-![CORA six-plane architecture](docs/assets/graphics/cora-six-plane-architecture.svg)
-
-The six planes are a documentation view of the implemented source tree; they
-are not a second runtime architecture.
-
-| Plane | Scientific and technical responsibility | Representative implementation |
+| Plane | Responsibility | Representative implementation |
 | --- | --- | --- |
-| **Observation** | Read-only discovery and normalized source workload snapshots | `src/cora/sources/kubernetes/`, `demo/live/cora_live.py` |
-| **Semantics** | Application evidence, semantic descriptors, and `WorkloadIR` | `src/cora/analysis/`, `src/cora/semantics/`, `src/cora/core/` |
-| **Planning** | Capability passports, partitioning, mapping, feasibility, and candidate generation | `src/cora/capabilities/`, `src/cora/planning/`, `src/cora/mapping/`, `src/cora/feasibility/` |
-| **Artifact adaptation** | Artifact discovery, resolution, preparation, private staging, cache interfaces, and OCI-to-SIF boundary | `src/cora/artifacts/` |
-| **Governance and provider execution** | Candidate selection, exact-hash approvals, bounded actions, and Kubernetes/Slurm provider boundaries | `src/cora/governance/`, `src/cora/providers/mn5_slurm/`, `demo/live/cora_live.py` |
-| **Verification and evidence** | Scientific checks, normalized evidence, provenance, reports, and certification | `src/cora/verification/`, `src/cora/evaluation/`, `src/cora/reporting/` |
+| **Observation** | Bounded, read-only discovery and normalization of Kubernetes workload facts. | `src/cora/sources/kubernetes/`, `demo/live/cora_live.py` |
+| **Semantics** | Evidence-backed characterization of dependency, coordination, decomposition, rank topology, communication, and completion. | `src/cora/analysis/`, `src/cora/semantics/`, `src/cora/core/` |
+| **Planning** | Capability passports, partitioning, resource mapping, feasibility checks, and candidate generation. | `src/cora/capabilities/`, `src/cora/planning/`, `src/cora/mapping/`, `src/cora/feasibility/` |
+| **Artifact adaptation** | Artifact discovery, identity binding, preparation, OCI-to-SIF conversion, staging, and verification interfaces. | `src/cora/artifacts/` |
+| **Governance and provider execution** | Human selection, exact-hash approvals, bounded provider actions, and Kubernetes/Slurm boundaries. | `src/cora/governance/`, `src/cora/providers/mn5_slurm/`, `demo/live/cora_live.py` |
+| **Verification and evidence** | Scientific checks, provenance, normalized evidence, reports, and certification. | `src/cora/verification/`, `src/cora/evaluation/`, `src/cora/reporting/` |
 
-Read the [architecture guide](docs/architecture.md) and the [semantic
-contracts](docs/architecture/SEMANTIC_CONTRACTS.md) for the authoritative
-design description.
+The architecture is a documentation view of the implemented source tree, not
+a second runtime architecture. Read the [detailed architecture
+documentation](docs/architecture.md) and [semantic contracts](docs/architecture/SEMANTIC_CONTRACTS.md).
 
-## End-to-end Cloud–HPC orchestration
+<p align="center">
+  <a href="docs/assets/graphics/cora-p0c-end-to-end-workflow.svg">
+    <img src="docs/assets/graphics/cora-p0c-end-to-end-workflow.svg" alt="CORA end-to-end P0-C workflow from Kubernetes observation through semantic characterization, planning, artifact adaptation, governed Slurm execution, and scientific verification" width="1000">
+  </a>
+</p>
 
-![CORA end-to-end P0-C workflow](docs/assets/graphics/cora-p0c-end-to-end-workflow.svg)
+See the [end-to-end workflow diagram](docs/assets/graphics/cora-p0c-end-to-end-workflow.svg)
+and [semantic/resource/artifact adaptation diagram](docs/assets/graphics/cora-semantic-resource-artifact-adaptation.svg).
 
-The shared workflow is:
+## CORA in Action — Demonstration Videos
 
-```text
-observe → characterize → resolve semantics → plan resources and partitions
-→ generate candidates → human selection → exact-hash blueprint approval
-→ separate action authorization → provider boundary → monitor
-→ scientific verification → normalized evidence → report/certification
-```
+The demonstrations describe the historical P0-C reference path. The source
+recordings are retained outside this repository while confidentiality, rights,
+accessibility, and final publication clearance are completed. No large video
+files are copied into Git history, and no unverified download URL is published.
+See the [media catalogue](docs/evidence/media-manifest.md) and [release-assets
+plan](docs/webinar/RELEASE_ASSETS.md) for the controlled update points.
 
-The P0-C path demonstrates the intended sequence: a Kubernetes StatefulSet is
-observed and normalized; checked collective semantics compile into a
-`WorkloadIR`; capability and partition planning produce a target shape; an
-approved artifact crosses the OCI-to-SIF boundary; explicit governance gates
-authorize a target-native Slurm action; and verification separates scheduler
-completion from scientific correctness and evidence integrity.
+<details open>
+<summary><strong>Main demonstration — Kubernetes to MareNostrum 5</strong></summary>
 
-### Semantic characterization, resource adaptation, and artifact translation
+<p align="center">
+  <img src="docs/webinar/media/cora-p0c-main-demonstration-preview.svg" alt="Preview card for the CORA P0-C end-to-end Kubernetes-to-MareNostrum 5 demonstration" width="900">
+</p>
 
-![Semantic Cloud–HPC resource and artifact adaptation](docs/assets/graphics/cora-semantic-resource-artifact-adaptation.svg)
+An end-to-end demonstration of adapting a Kubernetes-observed distributed
+training workload to a target-native MareNostrum 5 Slurm execution path,
+including semantic characterization, resource planning, governed artifact
+preparation, staging, scheduler validation, execution, and scientific
+verification.
 
-The adaptation boundary preserves three separate identities:
+**Duration:** approximately 18 minutes (`18:01` in the selected source).
 
-- **Source facts:** observed controllers, Pods, requests, limits, runtime
-  hints, images, and output contracts.
-- **Workload meaning:** execution class, dependency and coordination model,
-  communication backend, decomposition, world size, startup, synchronization,
-  and completion semantics.
-- **Target expression:** feasible allocation and partition candidates,
-  target-native launch details, approved artifact digest, staged SIF identity,
-  and verifiable output provenance.
+**Recording availability:** pending an approved attendee-facing URL and GitHub
+Release asset. The future stable asset name is
+`CORA_P0C_Main_Demonstration_1080p.mp4`; the original source remains outside
+the repository and must not be uploaded as-is.
 
-Missing, contradictory, or stale evidence remains blocked. It is not inferred
-from names alone, and it cannot silently inherit another workload family's
-approval or result.
+</details>
 
-## Workload-family validation matrix
+<details open>
+<summary><strong>Artifact translation explainer — OCI identity to verified SIF</strong></summary>
 
-The following matrix is the publication claim boundary for this isolated
-candidate. “Implemented” means code, contracts, and offline tests are present;
-it does not mean that a live target execution was certified.
+<p align="center">
+  <img src="docs/webinar/media/cora-p0c-artifact-translation-preview.svg" alt="Preview card for the CORA artifact translation explainer" width="900">
+</p>
 
-| Workload family | What is present in this release | Validation and publication claim |
+Explains OCI container identity, artifact inspection, preparation, OCI-to-SIF
+conversion, target staging, and integrity verification before governed HPC
+execution.
+
+**Duration:** approximately 2 minutes and 33 seconds (`02:33` in the selected
+source).
+
+**Recording availability:** pending final rights, confidentiality,
+accessibility, and publication approval. The future stable asset name is
+`CORA_P0C_Artifact_Translation_Explainer_1080p.mp4`. Add the approved Release
+asset link to the [release-assets catalogue](docs/webinar/RELEASE_ASSETS.md)
+when available; do not replace it with a guessed URL.
+
+</details>
+
+## Getting Started — Installation
+
+The supported installation baseline is Python 3.11 with the committed
+hash-pinned dependency lock. Start with the [complete installation and local
+validation guide](docs/installation.md), then use the following boundaries:
+
+| Goal | Start here | What it proves |
 | --- | --- | --- |
-| **P0-A — MS MARCO / MiniLM** (`FIXED_INDEPENDENT`) | Fixed-independent contract, indexed observation, logical partitioning, and provider planning | Offline interface/observation/planning support only. No scientific target-execution certificate. |
-| **P0-B — LLM batch inference** (`DYNAMIC_INDEPENDENT`) | Application-semantic evidence, dynamic orchestration, generic planning, ownership/claim/retry/result contracts | Offline semantic/planning support only. Executable application/container environment is deferred; no fresh target-execution certificate and no P0-C result transfer. |
-| **P0-C — distributed LLM training** (`STATIC_COLLECTIVE`) | Coordinated-collective contract, StatefulSet observation, governed planning, MN5/Slurm provider, scientific verifier, and operator CLI | Historically certified two-rank Cloud→HPC reference path. Public release validation is offline replay only; executable application/container environment is deferred and no fresh live run is claimed. |
-
-P0-A and P0-B must not inherit P0-C approvals, artifacts, run IDs, or
-scientific results. Synthetic fixtures, generic mapping tests, and an offline
-rehearsal are not target-execution certification. See the [full support
-matrix](docs/publication/P0_SUPPORT_MATRIX.md).
-
-## CORA in Action — End-to-End P0-C Scientific Demonstration
-
-The historical demonstration is retained as a scientific case study, not as a
-claim that the public snapshot has just run on a cluster.
-
-### What the historical reference path established
-
-- A Kubernetes StatefulSet with two observed Pods was normalized into source
-  evidence.
-- Application evidence established `STATIC_COLLECTIVE` semantics, Gloo
-  communication, rank topology, world size 2, coordinated startup, and
-  synchronized training steps.
-- CORA generated and governed a target-native plan for a shared two-task Slurm
-  allocation, including resource and artifact checks.
-- The recorded workload completed with scheduler exit `0:0`; two-rank
-  scientific synchronization checks passed; and per-file artifact hashes were
-  archived.
-- The later append-only CORA report revision `r002` provided the final
-  certification of that historical run. Earlier `r001` is retained as an
-  intermediate failure caused by a scheduler parser confusing `ReqNodeList`
-  with the allocated `NodeList`; it is not the final scientific interpretation.
-
-The [sanitized expected-results summary](demo/p0c/expected_results.json),
-[P0-C demonstration guide](demo/p0c/README.md), and [interactive comparison
-portal](docs/evidence/p0c/comparison/index.html) preserve the public evidence
-boundary. Raw cluster evidence, private paths, credentials, container bytes,
-remote run directories, and raw output bytes are intentionally excluded.
-
-### What the core-first release can reproduce locally
-
-The local rehearsal exercises the guided CORA path without Kubernetes, SSH,
-Slurm, a container runtime, model weights, or a remote artifact:
-
-```bash
-./demo/p0c/run_demo.sh --mode replay
-./demo/p0c/run_demo.sh --mode live --dry-run
-```
-
-This is an offline workflow rehearsal and a regression target. It is not a
-fresh P0-C scientific execution or a remote reproducibility certificate.
-
-### Prerequisites for a new live P0-C reproduction
-
-A future live reproduction must be a new, separately approved activity. It
-requires all of the following outside this repository:
-
-- a site-approved, read-only Kubernetes source context and a fresh run ID;
-- the external P0-C application/container environment, including its reviewed
-  dependency lock, immutable model and dataset revisions, and a compatible
-  container runtime;
-- an operator-supplied target artifact with exact digest identity and a
-  target-side OCI-to-SIF preparation/staging path;
-- MN5/Slurm account, partition, QOS, identity, network, storage, writable
-  output, and scheduler policy configuration;
-- an explicit execution specification, candidate selection, blueprint hash,
-  artifact-preparation approval, staging approval, and execution
-  authorization; and
-- an evidence bundle containing source observation, semantic evidence,
-  capability/plan records, artifact and blueprint hashes, scheduler/runtime
-  evidence, scientific result records, and independent verification.
-
-The deferred executable P0-B/P0-C examples are documented in
-[DEFERRED_EXECUTABLE_EXAMPLES.md](docs/publication/DEFERRED_EXECUTABLE_EXAMPLES.md).
-Do not reuse historical approvals, artifacts, or run identities.
-
-## Installation and offline demonstration
-
-The qualified runtime baseline is Python 3.11. Install into a clean virtual
-environment and use the hash-pinned lock:
+| Prepare Kubernetes | [Kubernetes setup](docs/kubernetes_setup.md) | Workstation tools, kubeconfig/context, TLS/authentication, read-only RBAC, and bounded inspection. |
+| Install and test CORA | [Installation guide](docs/installation.md) | Python environment, hash-pinned dependencies, package installation, CLI checks, regression tests, and offline rehearsal. |
+| Learn with a small workload | [Deterministic starter workload](examples/starter_deterministic/README.md) | A public-safe Kubernetes Job with synthetic input and independently verifiable output; not P0-C validation. |
+| Configure access and targets | [Configuration reference](docs/configuration.md) | Implemented Kubernetes, MN5/Slurm, artifact, runtime, staging, and run-state variables. |
+| Supply approved P0-C inputs | [External P0-C bundle boundary](docs/p0c_external_bundle.md) | The minimum hash-checked external source, semantic, model, dataset, OCI, and artifact evidence interface. |
 
 ```bash
 python3.11 -m venv .venv
@@ -243,94 +142,161 @@ python3.11 -m venv .venv
 python -m pip install --require-hashes -r requirements-py311.lock
 python -m pip install --no-deps -e .
 python -m pytest -q
+
+# Safe local rehearsal; no Kubernetes, SSH, Slurm, or remote artifact action.
+./demo/p0c/run_demo.sh --mode replay
 ```
 
-The published baseline recorded 269 passing regression tests. The offline
-demonstration requires no cluster credentials or external application stack.
-Infrastructure-connected commands remain operator-controlled and are not
-automatically approved or submitted by the demo runner.
+Installation, the starter workload, and the offline rehearsal are separate
+activities. Infrastructure-connected observation, staging, scheduler
+validation, and execution require current site configuration, fresh evidence,
+and explicit human authorization; they are not implied by a successful local
+install or Kubernetes Job.
 
-## Technical documentation and best practices
+## Run CORA — Main Runner
 
-- [Documentation index](docs/index.md)
-- [Technical Reference Manual](docs/manuals/CORA_Technical_Reference_Manual.md) ([PDF](docs/manuals/CORA_Technical_Reference_Manual.pdf))
-- [User and Operator Guide](docs/manuals/CORA_User_and_Operator_Guide.md) ([PDF](docs/manuals/CORA_User_and_Operator_Guide.pdf))
-- [Cloud–HPC Workload Adaptation Best Practices](docs/manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.md) ([Word](docs/manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.docx), [PDF](docs/manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.pdf))
-- [Workload discovery](docs/workload_discovery.md), [semantic analysis](docs/semantic_analysis.md), and [resource mapping](docs/resource_mapping.md)
-- [Artifact adaptation](docs/artifact_adaptation.md), [governance](docs/governance.md), and [Slurm execution](docs/slurm_execution.md)
-- [Result verification](docs/result_verification.md), [security](docs/security.md), and [limitations](docs/limitations.md)
+The recovered webinar command index and safe rehearsal entry point is
+[`demo/p0c/runbook/run_webinar.sh`](demo/p0c/runbook/run_webinar.sh). Its
+current help output supports listing, inspection, dry-run, and Markdown
+rendering:
 
-The operational best-practice baseline is to keep observation read-only, bind
-planning to explicit semantics and capability evidence, separate approvals
-from actions, verify artifact identity at the target, and certify only when
-scientific and provenance predicates are complete.
+```bash
+./demo/p0c/runbook/run_webinar.sh --help
+./demo/p0c/runbook/run_webinar.sh list
+./demo/p0c/runbook/run_webinar.sh inspect 27
+./demo/p0c/runbook/run_webinar.sh dry-run
+```
 
-## Scientific evidence and reproducibility
+The recovered sequence contains exactly **46 CORA CLI operations**. The
+`list` command reports `EXACT_COMMAND_COUNT=46`; `inspect 27` shows the
+test-only scheduler validation operation; `dry-run` prints every sanitized
+command without executing it.
 
-- [Interactive P0-C comparison](docs/evidence/p0c/comparison/index.html)
-- [Evidence index and reading order](docs/evidence/index.md)
-- [Publication support matrix](docs/publication/P0_SUPPORT_MATRIX.md)
-- [Reproducibility boundary](docs/reproducibility.md)
-- [Selected media manifest](docs/evidence/media-manifest.md)
+The runner is a safe index and rehearsal tool, not an unattended live
+orchestrator. It does not open Kubernetes or SSH connections, transfer
+artifacts, create output directories, submit Slurm jobs, approve actions, or
+replace human review. The actual controller is
+[`demo/live/cora-live`](demo/live/cora-live), and live use must follow the
+runbook's current identities, hashes, readiness gates, and authorization
+boundaries. In particular, do not replace CORA's governed submission with a
+direct `sbatch` command.
 
-The evidence portal is a static, redacted historical comparison. It preserves
-the source → `WorkloadIR` → Slurm relationship, lineage, governed sequence,
-and integrity limits without exposing raw cluster identities or private
-artifacts. It can be served locally from `docs/evidence/p0c/comparison/` and
-is designed for a future GitHub Pages subpath deployment; no Pages site has
-been enabled by this work.
+| Runbook resource | Purpose |
+| --- | --- |
+| [Runbook README](demo/p0c/runbook/README.md) | Provenance, count basis, safety boundary, and runner usage. |
+| [Recovered webinar runbook](demo/p0c/runbook/WEBINAR_RUNBOOK.md) | Human operator sequence, prerequisites, evidence, and hard-stop conditions. |
+| [Command reference](demo/p0c/runbook/COMMAND_REFERENCE.md) | Plane, risk, approval, parser command, and evidence reference. |
+| [Indexed command manifest](demo/p0c/runbook/WEBINAR_COMMANDS.json) | Machine-readable source for all 46 operations. |
 
-## Webinar and multimedia materials
+## Scientific Validation and Interactive Evidence
 
-The selected source files were inventoried exactly under the adjacent
-`../webinar demo data/` directory:
+### Historically certified P0-C result
 
-| Role | Exact selected source | Technical summary | Publication status |
-| --- | --- | --- | --- |
-| Main demonstration | `FINAL_CORA_DEMO.mp4` | 18:01 · 1920×1080 · H.264 · silent · SHA-256 `3ff9e00de495cc3a63726f6fc7a561c527c953f860c97031e3cb72f6bdc41be2` | Source preserved outside the repository; terminal/private-environment review and rights approval remain pending. Do not upload as-is. |
-| Artifact translation explainer | `CORA_P0C_Artifact_Translation_Explainer_SILENT_1080p.mp4` | 02:33 · 1920×1080 · H.264 · silent · SHA-256 `b47c46304c3b1f7d02646485c366026446ceba794eb6d33d448482de108bbdcd` | Technically consistent candidate; full-duration confidentiality, accessibility/caption, rights, and final-selection approval remain pending. |
+The preserved distributed-training demonstration records a Kubernetes
+StatefulSet adapted to MN5 Slurm. Its supported scientific summary is:
 
-The repository contains publication-safe designed preview cards, not copied
-video frames:
+| Evidence item | Recorded result |
+| --- | --- |
+| Scheduler state | `COMPLETED` |
+| Scheduler exit | `0:0` |
+| Communication backend | Gloo |
+| Coordinated world size | 2 |
+| Training completion | 12 steps |
+| Scientific verification | PASS, including synchronization checks |
+| Certification | Later append-only CORA report revision `r002` |
 
-- [Main demonstration preview](docs/webinar/media/cora-p0c-main-demonstration-preview.svg)
-- [Artifact translation preview](docs/webinar/media/cora-p0c-artifact-translation-preview.svg)
+The archived artifact-verification record includes per-file hashes, but raw
+outputs, private cluster evidence, credentials, and remote artifacts are not
+bundled for fresh recomputation. Earlier report revision `r001` remains
+preserved because it exposed a scheduler node-field parsing defect; it is not
+silently overwritten by the later certification.
 
-The [webinar index](docs/webinar/index.md) and [release asset catalogue](docs/webinar/RELEASE_ASSETS.md)
-separate original source files, review-only derivatives, and any future
-approved publication assets. No video is uploaded here, and unavailable
-hosting links are explicitly marked **pending** rather than represented as
-broken URLs.
+### Current public-release validation
 
-## Citation, attribution, license, and roadmap
+The public core release is validated through its regression suite, parser
+checks, fixture-based contracts, and offline rehearsal. The offline rehearsal
+is explicitly marked as simulated and performs zero Kubernetes mutations and
+zero Slurm submissions. It is not a fresh P0-C scientific execution or a
+remote reproducibility certificate.
 
-### Citation and institutional attribution
+The [P0 support matrix](docs/publication/P0_SUPPORT_MATRIX.md) records the
+scope precisely:
 
-The final approved author list, affiliation wording, DOI, repository URL, and
-formal citation are not invented in this candidate. Complete them only after
-written owner approval. The project was developed within the MINERVA context
-at Barcelona Supercomputing Center; use of institutional names, marks,
-presentations, and recordings remains subject to BSC/MINERVA approval.
+| Workload | Public validation boundary |
+| --- | --- |
+| P0-A — MS MARCO / MiniLM | Offline fixed-independent observation, partitioning, and planning support; no scientific target certificate. |
+| P0-B — LLM batch inference | Offline dynamic-independent semantic/planning support; executable application/container environment deferred; no live certificate. |
+| P0-C — distributed LLM training | Historically certified reference path plus public offline implementation/rehearsal; no fresh live run of this release. |
 
-### License
+Open the [interactive redacted P0-C comparison portal](docs/evidence/p0c/comparison/index.html),
+[evidence index](docs/evidence/index.md), [result verification guide](docs/result_verification.md),
+and [reproducibility boundary](docs/reproducibility.md). The portal is a
+repository-local static artifact; GitHub Pages has not been confirmed or
+enabled by this release preparation.
+
+## Technical Documentation
+
+| Resource | Description |
+| --- | --- |
+| [CORA Technical Reference Manual](docs/manuals/CORA_Technical_Reference_Manual.md) · [PDF](docs/manuals/CORA_Technical_Reference_Manual.pdf) | Architecture, contracts, provider boundaries, verification, and release scope. |
+| [CORA User and Operator Guide](docs/manuals/CORA_User_and_Operator_Guide.md) · [PDF](docs/manuals/CORA_User_and_Operator_Guide.pdf) | Practical offline operation, governance, and operator safety. |
+| [Cloud–HPC Workload Adaptation Best Practices](docs/manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.md) · [Word](docs/manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.docx) · [PDF](docs/manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.pdf) | Current best-practices guide; retained unchanged for this README refresh. A more comprehensive independent handbook is planned separately. |
+| [Architecture documentation](docs/architecture.md) · [Semantic contracts](docs/architecture/SEMANTIC_CONTRACTS.md) | Detailed six-plane architecture and workload meaning. |
+| [Installation](docs/installation.md) · [Kubernetes setup](docs/kubernetes_setup.md) · [Configuration](docs/configuration.md) | Onboarding, infrastructure access, target configuration, and validation boundaries. |
+| [External P0-C bundle](docs/p0c_external_bundle.md) | Approved external source/artifact contract without a public shortcut around readiness. |
+| [Webinar runner README](demo/p0c/runbook/README.md) · [Command reference](demo/p0c/runbook/COMMAND_REFERENCE.md) | Exact recovered operation sequence and safe rehearsal interface. |
+| [Artifact adaptation](docs/artifact_adaptation.md) · [Governance](docs/governance.md) · [Slurm execution](docs/slurm_execution.md) | Target-native adaptation, authorization, and provider execution. |
+| [Security](docs/security.md) · [Limitations](docs/limitations.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) | Release safety, claim boundaries, and dependency/licensing context. |
+
+## MINERVA Webinar — 23–24 November 2026
+
+Official event context: [MINERVA — Bridging Cloud and HPC for AI: Intelligent
+Workload Placement and Orchestration](https://minerva4ai.eu/event/bridging-cloud-and-hpc-for-ai-intelligent-workload-placement-and-orchestration/).
+The repository records the event page and presentation PDFs; public recording
+links remain pending. Presenter-access Microsoft Teams URLs are intentionally
+not published.
+
+### Day 1 — Cloud–HPC Convergence
+
+The first day introduces cloud and HPC computational environments, workload
+portability, resource adaptation, and infrastructure convergence. Read the
+[Day 1 presentation](docs/webinar/MINERVA_Day1_Cloud_HPC.pdf).
+
+**Recording:** public attendee-facing link pending official publication.
+
+### Day 2 — CORA in Action
+
+The second day presents CORA's architecture, intelligent resource adaptation,
+governed execution, scientific verification, and practical demonstration. Read
+the [Day 2 presentation](docs/webinar/MINERVA_Day2_CORA.pdf).
+
+**Recording:** public attendee-facing link pending official publication.
+
+The [webinar index](docs/webinar/index.md) and [media release-assets
+catalogue](docs/webinar/RELEASE_ASSETS.md) separate repository-native preview
+cards, source recordings held outside Git, review derivatives, and future
+approved GitHub Release assets.
+
+## Project, Licensing and Acknowledgments
+
+CORA was developed within the **MINERVA project at Barcelona Supercomputing
+Center**, with the Cloud–HPC workload adaptation, governance, and scientific
+evidence boundaries documented in this repository. Institutional names, marks,
+presentations, recordings, and final attribution wording remain subject to the
+appropriate owner approvals.
 
 The repository includes the existing [GNU GPLv3 license](LICENSE). That
-license is not silently applied to separately licensed dependencies, models,
-datasets, slides, videos, or logos. Review [third-party notices](THIRD_PARTY_NOTICES.md)
-and [security and governance guidance](docs/security.md) before distribution.
+license does not silently extend to separately licensed dependencies, models,
+datasets, slides, recordings, or logos; review [third-party notices](THIRD_PARTY_NOTICES.md).
+For citation, use only the final owner-approved author list, affiliation,
+repository URL, DOI, and funding identifiers. This candidate intentionally does
+not invent them.
 
-### Roadmap
+Before publication, review the [security and governance guidance](docs/security.md),
+[release limitations](docs/limitations.md), [reproducibility boundary](docs/reproducibility.md),
+and [publication support matrix](docs/publication/P0_SUPPORT_MATRIX.md). The
+current public tree contains no credentials, private infrastructure details,
+remote run directories, or unapproved video assets.
 
-1. Complete independent security, dependency, credential-owner, media-rights,
-   institutional-attribution, and citation review for the exact release tree.
-2. Qualify reviewed, hash-pinned, executable P0-B and P0-C application
-   environments and rerun their scientific verifiers locally.
-3. Repeat a separately authorized target-connected P0-C reproduction with a
-   fresh run identity and a complete evidence bundle.
-4. Publish only approved webinar derivatives and documentation links, then
-   maintain the evidence and Pages deployment as separately governed assets.
-
-This local preparation does not assume an official MINERVA organization URL,
-repository owner, Pages site, release tag, or publication event. The exact
-manual publication commands are recorded in the release handover and require
-owner confirmation; no GitHub push was executed by this work.
+No GitHub push, release creation, ownership transfer, GitHub Pages deployment,
+or remote infrastructure operation is implied by this repository snapshot.
