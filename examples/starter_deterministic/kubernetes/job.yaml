@@ -1,0 +1,60 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cora-starter-deterministic
+  namespace: cora-starter
+  labels:
+    app: cora-starter-deterministic
+    cora.example/workload-family: fixed-independent
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app: cora-starter-deterministic
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: starter
+          image: busybox:1.36.1
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "/opt/cora-starter/run.sh"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: app
+              mountPath: /opt/cora-starter
+              readOnly: true
+            - name: input
+              mountPath: /input
+              readOnly: true
+            - name: output
+              mountPath: /output
+      volumes:
+        - name: app
+          configMap:
+            name: cora-starter-app
+            defaultMode: 0555
+        - name: input
+          configMap:
+            name: cora-starter-input
+            defaultMode: 0444
+        - name: output
+          emptyDir: {}

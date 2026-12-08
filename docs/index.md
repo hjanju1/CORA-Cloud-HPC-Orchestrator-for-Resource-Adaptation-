@@ -9,9 +9,13 @@ configuration and explicit human authorization.
 ## Start here
 
 - [Installation](installation.md)
+- [Kubernetes setup](kubernetes_setup.md)
+- [Deterministic starter workload](../examples/starter_deterministic/README.md)
 - [Quick start](quickstart.md)
 - [Architecture](architecture.md)
+- [Six-plane architecture graphic](assets/graphics/cora-six-plane-architecture.svg), [P0-C workflow](assets/graphics/cora-p0c-end-to-end-workflow.svg), and [adaptation model](assets/graphics/cora-semantic-resource-artifact-adaptation.svg)
 - [Configuration](configuration.md)
+- [Recovered exact P0-C webinar runbook](../demo/p0c/runbook/README.md)
 - [Workload discovery and adapters](workload_discovery.md)
 - [Governance](governance.md)
 - [Artifact adaptation](artifact_adaptation.md)
@@ -22,8 +26,10 @@ configuration and explicit human authorization.
 - [Technical Reference Manual](manuals/CORA_Technical_Reference_Manual.md) ([PDF](manuals/CORA_Technical_Reference_Manual.pdf))
 - [User and Operator Guide](manuals/CORA_User_and_Operator_Guide.md) ([PDF](manuals/CORA_User_and_Operator_Guide.pdf))
 - [Cloud–HPC Workload Adaptation Best Practices](manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.md) ([PDF](manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.pdf))
+- [Best-practices editable Word version](manuals/Cloud_HPC_Workload_Adaptation_Best_Practices.docx)
 - [Evidence index](evidence/index.md)
 - [Webinar material](webinar/index.md)
+- [Proposed GitHub Release media assets](webinar/RELEASE_ASSETS.md)
 - [Deferred executable examples](publication/DEFERRED_EXECUTABLE_EXAMPLES.md)
 
 ## Evidence reading order

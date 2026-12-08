@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-CORA (Cognitive Orchestrator for Resource Adaptation) compiles workload
+CORA (Cloud–HPC Orchestrator for Resource Adaptation) compiles workload
 semantics into target-native HPC execution architectures. It does not migrate
 Kubernetes Pods. CORA-00 establishes the platform-neutral, typed foundation
 for that future compilation boundary.

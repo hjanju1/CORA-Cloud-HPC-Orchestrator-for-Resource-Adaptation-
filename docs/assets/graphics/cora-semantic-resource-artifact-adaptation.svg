@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title desc">
+  <title id="title">CORA semantic Cloud–HPC resource and artifact adaptation</title>
+  <desc id="desc">Semantic workload evidence is separated from source facts, translated into target resource and partition requirements, and bound to an approved target artifact with digest verification.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#071522"/><stop offset="1" stop-color="#10263a"/></linearGradient>
+    <linearGradient id="accent" x1="0" x2="1"><stop offset="0" stop-color="#46d9d3"/><stop offset="1" stop-color="#9be6ad"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5de1d6"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="1600" height="920" fill="url(#bg)"/><path d="M0 0H1600V10H0z" fill="#48d8d1"/>
+  <text x="90" y="78" fill="#5de1d6" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">CORA  /  ADAPTATION MODEL</text>
+  <text x="90" y="132" fill="#edf6ff" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="700">Semantic resource and artifact adaptation</text>
+  <text x="90" y="172" fill="#9eb4c9" font-family="DejaVu Sans, Arial, sans-serif" font-size="19">Facts, meaning, target capabilities, and artifact identity remain explicit at every boundary.</text>
+
+  <g fill="none" stroke="#5de1d6" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M420 410H490"/><path d="M850 410H920"/><path d="M1280 410H1350"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="90" y="250" width="330" height="330" rx="18" fill="#102a40" stroke="#3e6c85" stroke-width="2"/>
+    <rect x="490" y="250" width="360" height="330" rx="18" fill="#153549" stroke="#3e6c85" stroke-width="2"/>
+    <rect x="920" y="250" width="360" height="330" rx="18" fill="#193c4b" stroke="#3e6c85" stroke-width="2"/>
+    <rect x="1350" y="250" width="160" height="330" rx="18" fill="#1b4650" stroke="#55c9a9" stroke-width="2"/>
+  </g>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <g fill="#5de1d6" font-size="14" font-weight="700" letter-spacing="1.4"><text x="120" y="292">SOURCE EVIDENCE</text><text x="520" y="292">SEMANTIC WORKLOAD</text><text x="950" y="292">TARGET ADAPTATION</text><text x="1380" y="292">BOUND RESULT</text></g>
+    <g fill="#edf6ff" font-size="23" font-weight="700"><text x="120" y="338">Observed facts</text><text x="520" y="338">WorkloadIR</text><text x="950" y="338">Resource + artifact plan</text><text x="1380" y="338">Evidence</text></g>
+    <g fill="#b8cada" font-size="16">
+      <text x="120" y="380">StatefulSet / Pods</text><text x="120" y="408">resources and runtime hints</text><text x="120" y="436">container reference</text><text x="120" y="464">output contract</text>
+      <text x="520" y="380">STATIC_COLLECTIVE</text><text x="520" y="408">Gloo · world size 2</text><text x="520" y="436">step synchronized</text><text x="520" y="464">coordinated startup</text>
+      <text x="950" y="380">shared allocation · two tasks</text><text x="950" y="408">4 CPUs per task · policy review</text><text x="950" y="436">logical partition / rank topology</text><text x="950" y="464">OCI image → target SIF</text>
+      <text x="1380" y="380">exact digest</text><text x="1380" y="408">blueprint hash</text><text x="1380" y="436">scheduler evidence</text><text x="1380" y="464">scientific checks</text>
+    </g>
+    <g fill="#7ca8bb" font-size="13"><text x="120" y="527">read-only, normalized</text><text x="520" y="527">evidence-bound meaning</text><text x="950" y="527">reviewed and feasible</text><text x="1380" y="527">provenance + report</text></g>
+  </g>
+
+  <rect x="90" y="635" width="1420" height="170" rx="18" fill="#0a1c2d" stroke="#35627d" stroke-width="2"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="125" y="680" fill="#5de1d6" font-size="15" font-weight="700" letter-spacing="1.2">THREE NON-NEGOTIABLE CHECKS</text>
+    <circle cx="138" cy="730" r="10" fill="url(#accent)"/><text x="164" y="737" fill="#edf6ff" font-size="18" font-weight="700">Semantic fit</text><text x="164" y="765" fill="#a8bfd1" font-size="15">Meaning is checked before target shape is selected.</text>
+    <circle cx="630" cy="730" r="10" fill="url(#accent)"/><text x="656" y="737" fill="#edf6ff" font-size="18" font-weight="700">Resource feasibility</text><text x="656" y="765" fill="#a8bfd1" font-size="15">Capabilities and partitions constrain candidates.</text>
+    <circle cx="1110" cy="730" r="10" fill="url(#accent)"/><text x="1136" y="737" fill="#edf6ff" font-size="18" font-weight="700">Artifact identity</text><text x="1136" y="765" fill="#a8bfd1" font-size="15">Approval and digest verification bind execution.</text>
+  </g>
+  <text x="1490" y="865" text-anchor="end" fill="#6f91a7" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">CORA core-first v0.1.0  ·  no transparent migration claim</text>
+</svg>

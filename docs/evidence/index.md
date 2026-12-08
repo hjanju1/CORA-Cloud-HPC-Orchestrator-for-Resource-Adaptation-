@@ -14,6 +14,27 @@ Local viewing without a build step:
 
 Then open http://127.0.0.1:8000/. No network access is required by the page.
 
+## GitHub Pages deployment instructions
+
+After explicit publication authorization, use the existing `docs/` directory
+as the Pages source. In the repository settings choose **Pages → Deploy from
+a branch**, select the approved default branch, and select `/docs` as the
+folder. This follows GitHub's [publishing-source configuration
+procedure](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+Do not add a deployment workflow or enable Pages as part of this candidate.
+
+The comparison portal will then be available at the repository-subpath URL:
+
+```text
+https://<APPROVED_ORG>.github.io/<APPROVED_REPOSITORY>/evidence/p0c/comparison/
+```
+
+The portal uses only relative links and the local `portal.css` stylesheet, so
+the same tree is intended to work from a local server, a GitHub repository
+subpath, and a GitHub Pages `/docs` deployment. Verify the actual approved
+subpath in a desktop and narrow/mobile browser after Pages is enabled. No
+remote deployment, custom domain, or media hosting is configured here.
+
 ## Claim boundary
 
 The page is a redacted historical P0-C comparison. It preserves the source →

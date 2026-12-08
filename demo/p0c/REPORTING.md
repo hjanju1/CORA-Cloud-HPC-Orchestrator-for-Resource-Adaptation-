@@ -25,3 +25,11 @@ produce `CERTIFIED`; the exact specification, readiness, authorization, artifact
 scheduler, submission, terminal status, and result bindings must also validate.
 Missing output-file hashes are reported as `UNVERIFIED`, not inferred from
 operator-provided expectations.
+
+The historical P0-C evidence contains an intermediate failed report and a
+later certified report for the same run. The later append-only revision is the
+final historical certification; the earlier failure was caused by a scheduler
+node-field parsing defect. The artifact-verification field
+`slurm_submission_performed` is local to that verification action and is not
+the authoritative submission record; governed submission evidence remains the
+source for submission status.

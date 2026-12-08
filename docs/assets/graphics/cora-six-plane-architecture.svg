@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title desc">
+  <title id="title">CORA six-plane architecture</title>
+  <desc id="desc">A left-to-right evidence-backed orchestration pipeline: observation, semantics, planning, artifact adaptation, governed provider execution, and verification and evidence.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#071522"/>
+      <stop offset="1" stop-color="#10263a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop offset="0" stop-color="#46d9d3"/>
+      <stop offset="1" stop-color="#8ce5b0"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5de1d6"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="920" fill="url(#bg)"/>
+  <path d="M0 0H1600V10H0z" fill="#48d8d1"/>
+  <text x="92" y="82" fill="#5de1d6" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">CORA  /  ARCHITECTURE</text>
+  <text x="92" y="137" fill="#edf6ff" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700">Six planes, one governed Cloud–HPC pipeline</text>
+  <text x="92" y="177" fill="#9eb4c9" font-family="DejaVu Sans, Arial, sans-serif" font-size="20">Workload semantics become explicit resource, artifact, execution, and evidence decisions.</text>
+
+  <g stroke="#29465d" stroke-width="2" stroke-dasharray="6 10" opacity=".8">
+    <path d="M105 250H1495"/><path d="M105 530H1495"/><path d="M105 810H1495"/>
+  </g>
+  <g fill="none" stroke="#5de1d6" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M318 395H350"/><path d="M568 395H600"/><path d="M818 395H850"/><path d="M1068 395H1100"/><path d="M1318 395H1350"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="90" y="280" width="228" height="230" rx="16" fill="#112b40" stroke="#35627d" stroke-width="2"/>
+    <rect x="340" y="280" width="228" height="230" rx="16" fill="#122d42" stroke="#35627d" stroke-width="2"/>
+    <rect x="590" y="280" width="228" height="230" rx="16" fill="#153246" stroke="#35627d" stroke-width="2"/>
+    <rect x="840" y="280" width="228" height="230" rx="16" fill="#17374a" stroke="#35627d" stroke-width="2"/>
+    <rect x="1090" y="280" width="228" height="230" rx="16" fill="#193c4b" stroke="#35627d" stroke-width="2"/>
+    <rect x="1340" y="280" width="170" height="230" rx="16" fill="#1a414c" stroke="#55c9a9" stroke-width="2"/>
+  </g>
+
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <g fill="#5de1d6" font-size="14" font-weight="700" letter-spacing="1.5">
+      <text x="112" y="316">PLANE 01</text><text x="362" y="316">PLANE 02</text><text x="612" y="316">PLANE 03</text>
+      <text x="862" y="316">PLANE 04</text><text x="1112" y="316">PLANE 05</text><text x="1362" y="316">PLANE 06</text>
+    </g>
+    <g fill="#f1f8ff" font-size="22" font-weight="700">
+      <text x="112" y="357">Observation</text><text x="362" y="357">Semantics</text><text x="612" y="357">Planning</text>
+      <text x="862" y="347">Artifact</text><text x="862" y="374">adaptation</text><text x="1112" y="347">Governance</text><text x="1112" y="374">+ provider</text><text x="1362" y="347">Verification</text><text x="1362" y="374">+ evidence</text>
+    </g>
+    <g fill="#b8cada" font-size="15">
+      <text x="112" y="410">Read-only source</text><text x="112" y="433">facts and snapshots</text>
+      <text x="362" y="410">WorkloadIR and</text><text x="362" y="433">checked semantics</text>
+      <text x="612" y="410">Capabilities, partitions,</text><text x="612" y="433">feasible candidates</text>
+      <text x="862" y="410">Resolve, translate,</text><text x="862" y="433">stage, and verify</text>
+      <text x="1112" y="410">Approval boundaries and</text><text x="1112" y="433">target-native actions</text>
+      <text x="1362" y="410">Scientific checks, hashes,</text><text x="1362" y="433">reports, certification</text>
+    </g>
+    <g fill="#76a6bd" font-size="13">
+      <text x="112" y="476">Kubernetes discovery</text><text x="362" y="476">analysis / semantics</text><text x="612" y="476">mapping / feasibility</text>
+      <text x="862" y="476">OCI → SIF boundary</text><text x="1112" y="476">Slurm / Kubernetes</text><text x="1362" y="476">provenance / reports</text>
+    </g>
+  </g>
+
+  <rect x="110" y="590" width="1380" height="150" rx="18" fill="#0a1c2d" stroke="#35627d" stroke-width="2"/>
+  <text x="144" y="635" fill="#5de1d6" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">CONTROL PRINCIPLE</text>
+  <text x="144" y="681" fill="#edf6ff" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700">Observation is not authorization.</text>
+  <text x="144" y="715" fill="#a8bfd1" font-family="DejaVu Sans, Arial, sans-serif" font-size="18">Semantic evidence informs planning; human selection, exact-hash approval, action authorization, and verification remain distinct.</text>
+
+  <rect x="110" y="786" width="20" height="20" rx="5" fill="url(#accent)"/>
+  <text x="148" y="803" fill="#a8bfd1" font-family="DejaVu Sans, Arial, sans-serif" font-size="16">Shared pipeline: source observation → WorkloadIR → target-native execution → scientific evidence.</text>
+  <text x="1490" y="803" text-anchor="end" fill="#6f91a7" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">CORA core-first v0.1.0</text>
+</svg>

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cora-starter-app
+  namespace: cora-starter
+  labels:
+    app: cora-starter-deterministic
+data:
+  run.sh: |
+    #!/bin/sh
+    set -eu
+    input=/input/items.txt
+    output=/output/result.json
+    count=$(wc -l < "$input" | tr -d ' ')
+    digest=$(sha256sum "$input" | cut -d ' ' -f 1)
+    printf '{"schema_version":"cora.starter.result/v1","status":"PASS","record_count":%s,"input_sha256":"%s"}\n' "$count" "$digest" | tee "$output"

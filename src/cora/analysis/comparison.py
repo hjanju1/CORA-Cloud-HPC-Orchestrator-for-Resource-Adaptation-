@@ -1,4 +1,4 @@
-"""Evaluation-only comparison between inferred semantics and ground truth."""
+"""Evaluation-only comparison between inferred semantics and P0-D ground truth."""
 
 from __future__ import annotations
 

@@ -13,10 +13,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        # v5 uses the Node.js 24 runtime; GitHub-hosted ubuntu-latest runners
+        # satisfy its minimum runner requirement (v2.327.1).
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        # v6 uses the Node.js 24 runtime and requires Actions Runner v2.327.1+.
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -59,6 +62,11 @@ jobs:
           test -f docs/quickstart.md
           test -f docs/evidence/index.md
           test -f docs/evidence/p0c/comparison/comparison.html
+          test -f docs/evidence/p0c/comparison/portal.css
+          test -f docs/assets/graphics/cora-six-plane-architecture.svg
+          test -f docs/assets/graphics/cora-p0c-end-to-end-workflow.svg
+          test -f docs/assets/graphics/cora-semantic-resource-artifact-adaptation.svg
+          test -f docs/webinar/RELEASE_ASSETS.md
 
       - name: Scan for obvious credential material
         shell: bash

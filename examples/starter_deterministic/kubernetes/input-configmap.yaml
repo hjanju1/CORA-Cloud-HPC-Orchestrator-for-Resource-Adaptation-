@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cora-starter-input
+  namespace: cora-starter
+  labels:
+    app: cora-starter-deterministic
+data:
+  items.txt: |
+    cora-starter-record-001
+    cora-starter-record-002
+    cora-starter-record-003

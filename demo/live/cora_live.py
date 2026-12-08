@@ -150,6 +150,19 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _p0c_external_bundle() -> Any | None:
+    """Return the validated external P0-C bundle, if configured."""
+
+    from cora.external_bundle import load_external_bundle
+
+    return load_external_bundle()
+
+
+def _p0c_bundle_root() -> Path | None:
+    bundle = _p0c_external_bundle()
+    return bundle.root if bundle is not None else None
+
+
 def preserve_planning_artifacts(path: Path) -> Path | None:
     """Preserve generated planning evidence before a new plan replaces it."""
 
@@ -195,11 +208,11 @@ def _repo_relative_path(value: str, *, label: str) -> Path:
 def _artifact_binding_declaration(run_path: Path | None) -> tuple[Path, dict[str, Any]]:
     """Load the immutable repo declaration or a copy bound to one fresh run."""
 
-    declaration_path = (
-        run_path / P0C_ARTIFACT_BINDING_NAME
-        if run_path is not None and (run_path / P0C_ARTIFACT_BINDING_NAME).is_file()
-        else P0C_ARTIFACT_LOCATION_EVIDENCE
-    )
+    if run_path is not None and (run_path / P0C_ARTIFACT_BINDING_NAME).is_file():
+        declaration_path = run_path / P0C_ARTIFACT_BINDING_NAME
+    else:
+        bundle = _p0c_external_bundle()
+        declaration_path = bundle.path("artifact_binding") if bundle is not None else P0C_ARTIFACT_LOCATION_EVIDENCE
     if declaration_path.is_symlink() or not declaration_path.is_file():
         raise SystemExit(f"P0C_ARTIFACT_BINDING_MISSING={declaration_path}")
     declaration = read_json(declaration_path)
@@ -219,10 +232,18 @@ def _verified_oci_artifact(run_path: Path | None = None) -> tuple[Path, dict[str
     """
 
     declaration_path, declaration = _artifact_binding_declaration(run_path)
-    relative_path = declaration.get("relative_path")
-    if not isinstance(relative_path, str) or not relative_path:
-        raise SystemExit("P0C_ARTIFACT_BINDING_PATH_MISSING")
-    artifact_path = _repo_relative_path(relative_path, label="P0C_ARTIFACT")
+    bundle = _p0c_external_bundle()
+    if bundle is not None:
+        artifact_path = bundle.path("oci_artifact")
+        inspection_path = bundle.path("oci_inspection")
+        inspection_reference = bundle.reference("oci_inspection")
+    else:
+        relative_path = declaration.get("relative_path")
+        if not isinstance(relative_path, str) or not relative_path:
+            raise SystemExit("P0C_ARTIFACT_BINDING_PATH_MISSING")
+        artifact_path = _repo_relative_path(relative_path, label="P0C_ARTIFACT")
+        inspection_path = OCI_INSPECTION_EVIDENCE
+        inspection_reference = str(OCI_INSPECTION_EVIDENCE.relative_to(ROOT))
 
     configured = os.environ.get("CORA_P0C_OCI_ARTIFACT")
     if configured:
@@ -235,26 +256,29 @@ def _verified_oci_artifact(run_path: Path | None = None) -> tuple[Path, dict[str
         raise SystemExit(f"OCI_OPERATOR_ARTIFACT_NOT_FOUND={artifact_path}")
     if artifact_path.is_symlink():
         raise SystemExit(f"OCI_OPERATOR_ARTIFACT_SYMLINK_UNSUPPORTED={artifact_path}")
-    if not OCI_INSPECTION_EVIDENCE.is_file():
-        raise SystemExit(f"OCI_INSPECTION_EVIDENCE_MISSING={OCI_INSPECTION_EVIDENCE}")
+    if not inspection_path.is_file() or inspection_path.is_symlink():
+        raise SystemExit(f"OCI_INSPECTION_EVIDENCE_MISSING={inspection_path}")
 
-    evidence = read_json(OCI_INSPECTION_EVIDENCE)
+    evidence = read_json(inspection_path)
     source_reference = evidence.get("source_reference")
     if not isinstance(source_reference, str):
         raise SystemExit("OCI_OPERATOR_ARTIFACT_EVIDENCE_REFERENCE_MISMATCH")
     for key in ("source_reference", "source_sha256", "source_size_bytes"):
         if declaration.get(key) != evidence.get(key):
             raise SystemExit(f"P0C_ARTIFACT_BINDING_EVIDENCE_MISMATCH={key}")
-    if declaration.get("inspection_evidence") != str(OCI_INSPECTION_EVIDENCE.relative_to(ROOT)):
+    if declaration.get("inspection_evidence") != inspection_reference:
         raise SystemExit("P0C_ARTIFACT_BINDING_INSPECTION_REFERENCE_MISMATCH")
-    if declaration.get("source_sha256") != EXPECTED_OCI_ARCHIVE_SHA256:
+    expected_archive_sha256 = declaration.get("source_sha256")
+    if not isinstance(expected_archive_sha256, str) or len(expected_archive_sha256) != 64:
+        raise SystemExit("P0C_ARTIFACT_BINDING_SHA256_EXPECTATION_MISSING")
+    if bundle is None and expected_archive_sha256 != EXPECTED_OCI_ARCHIVE_SHA256:
         raise SystemExit("P0C_ARTIFACT_BINDING_SHA256_EXPECTATION_MISMATCH")
     if not all(declaration.get(key) is True for key in ("application_embedded", "dataset_embedded", "model_embedded")):
         raise SystemExit("P0C_ARTIFACT_BINDING_EMBEDDED_EVIDENCE_INCOMPLETE")
 
     archive_sha256 = sha256_file(artifact_path)
     evidence_sha256 = evidence.get("source_sha256")
-    if archive_sha256 != EXPECTED_OCI_ARCHIVE_SHA256 or archive_sha256 != evidence_sha256:
+    if archive_sha256 != expected_archive_sha256 or archive_sha256 != evidence_sha256:
         raise SystemExit(
             "OCI_OPERATOR_ARTIFACT_SHA256_MISMATCH="
             + archive_sha256
@@ -286,6 +310,22 @@ def bind_p0c_artifact_evidence(
 
     declaration_path, declaration = _artifact_binding_declaration(run_path)
     artifact_path, evidence, archive_sha256 = _verified_oci_artifact(run_path=run_path)
+    bundle = _p0c_external_bundle()
+    operator_evidence_reference = (
+        bundle.reference("oci_inspection")
+        if bundle is not None
+        else str(OCI_INSPECTION_EVIDENCE.relative_to(ROOT))
+    )
+    dataset_contract_reference = (
+        bundle.reference("dataset_contract")
+        if bundle is not None
+        else "examples/distributed_llm/kubernetes/dataset-configmap.yaml"
+    )
+    source_file_reference = (
+        bundle.reference("source_file")
+        if bundle is not None
+        else "examples/distributed_llm/app/train.py"
+    )
     container_items = [item for item in manifest.artifacts if item.artifact_type == "container_image"]
     if len(container_items) != 1:
         raise SystemExit("EXPECTED_ONE_CONTAINER_IMAGE_ARTIFACT")
@@ -305,7 +345,7 @@ def bind_p0c_artifact_evidence(
             else declaration_path
         ),
         "artifact_binding_status": "VERIFIED",
-        "operator_evidence": str(OCI_INSPECTION_EVIDENCE.relative_to(ROOT)),
+        "operator_evidence": operator_evidence_reference,
         "digest_kind": "oci_archive_sha256",
         "oci_archive_sha256": archive_sha256,
         "containerd_image_manifest_digest": str(evidence["containerd_image_digest"]),
@@ -315,7 +355,7 @@ def bind_p0c_artifact_evidence(
         "embedded_application_path": "container:///opt/cora/app/train.py",
         "embedded_dataset_path": "container:///opt/cora/data/sample_train_257.jsonl",
         "embedded_model_path": "container:///opt/models/SmolLM2-135M",
-        "embedded_dependency_evidence": str(OCI_INSPECTION_EVIDENCE.relative_to(ROOT)),
+        "embedded_dependency_evidence": operator_evidence_reference,
         "declared_source_reference": str(declaration["source_reference"]),
     }
     bound_container = container.model_copy(
@@ -340,10 +380,10 @@ def bind_p0c_artifact_evidence(
                 "runtime_dependency": "false",
                 "scientific_contract": "true",
                 "runtime_dependency_evidence": (
-                    "examples/distributed_llm/app/train.py reads /opt/cora/data and "
+                    f"{source_file_reference} reads /opt/cora/data and "
                     "/opt/models; no /opt/cora/config read"
                 ),
-                "scientific_contract_evidence": "examples/distributed_llm/kubernetes/dataset-configmap.yaml",
+                "scientific_contract_evidence": dataset_contract_reference,
             }
             bound_artifacts.append(
                 item.model_copy(
@@ -543,17 +583,24 @@ def command_output(argv: list[str]) -> tuple[int, str, str]:
 def cmd_preflight(_: argparse.Namespace) -> int:
     load_operator_environment()
 
+    external_bundle = _p0c_external_bundle()
+    semantic_revision_path = (
+        external_bundle.path("semantic_revision")
+        if external_bundle is not None
+        else SEMANTIC_REVISION
+    )
+
     print("=" * 72)
     print("CORA LIVE OPERATOR — PREFLIGHT")
     print("=" * 72)
 
     print(f"REPOSITORY={ROOT}")
     print(f"MN5_PROFILE={MN5_PROFILE}")
-    print(f"SEMANTIC_REVISION={SEMANTIC_REVISION}")
+    print(f"SEMANTIC_REVISION={semantic_revision_path}")
 
     required_files = (
         MN5_PROFILE,
-        SEMANTIC_REVISION,
+        semantic_revision_path,
     )
 
     missing = [str(path) for path in required_files if not path.exists()]
@@ -1295,17 +1342,19 @@ def cmd_analyze(args: argparse.Namespace) -> int:
         runtime_analysis,
     )
 
-    revision = SemanticEvidenceRevision.model_validate(
-        read_json(SEMANTIC_REVISION)
-    )
+    bundle = _p0c_external_bundle()
+    semantic_revision_path = bundle.path("semantic_revision") if bundle is not None else SEMANTIC_REVISION
+    revision = SemanticEvidenceRevision.model_validate(read_json(semantic_revision_path))
 
     unsigned = revision.model_copy(update={"canonical_hash": None})
     recomputed_revision_hash = semantic_evidence_revision_hash(unsigned)
 
+    expected_revision_id = revision.revision_id if bundle is not None else EXPECTED_SEMANTIC_REVISION_ID
+    expected_revision_hash = revision.canonical_hash if bundle is not None else EXPECTED_SEMANTIC_REVISION_HASH
     revision_ok = (
-        revision.revision_id == EXPECTED_SEMANTIC_REVISION_ID
-        and revision.canonical_hash == EXPECTED_SEMANTIC_REVISION_HASH
-        and recomputed_revision_hash == EXPECTED_SEMANTIC_REVISION_HASH
+        revision.revision_id == expected_revision_id
+        and revision.canonical_hash == expected_revision_hash
+        and recomputed_revision_hash == expected_revision_hash
     )
 
     revision_check = {
@@ -1313,7 +1362,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
         "revision_id": revision.revision_id,
         "stored_hash": revision.canonical_hash,
         "recomputed_hash": recomputed_revision_hash,
-        "expected_hash": EXPECTED_SEMANTIC_REVISION_HASH,
+        "expected_hash": expected_revision_hash,
         "semantic_evidence_can_authorize_execution": False,
     }
 
@@ -1383,7 +1432,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     )
     print(
         "SEMANTIC_REVISION_HASH="
-        f"{EXPECTED_SEMANTIC_REVISION_HASH}"
+        f"{expected_revision_hash}"
     )
     print("SEMANTIC_REVISION=PASS")
     print("WORKLOAD_IR=RESOLVED")
@@ -3002,6 +3051,7 @@ def cmd_post_staging_readiness(args: argparse.Namespace) -> int:
             conversion_attempt_id=args.conversion_attempt_id,
             staging_attempt_id=args.staging_attempt_id,
             walltime=args.walltime,
+            bundle_root=_p0c_bundle_root(),
         )
         write_json_exclusive(output, readiness)
     except Exception as exc:
@@ -3469,6 +3519,7 @@ def cmd_execution_plan(args: argparse.Namespace) -> int:
             conversion_attempt_id=args.conversion_attempt_id,
             staging_attempt_id=args.staging_attempt_id,
             walltime=args.walltime,
+            bundle_root=_p0c_bundle_root(),
             created_at=recorded_readiness.created_at,
         )
         specification = bind_specification_to_stored_readiness(
@@ -3643,6 +3694,7 @@ def cmd_final_execution_plan(args: argparse.Namespace) -> int:
             conversion_attempt_id=args.conversion_attempt_id,
             staging_attempt_id=args.staging_attempt_id,
             revision=args.revision,
+            bundle_root=_p0c_bundle_root(),
         )
         write_json_exclusive(spec_path, specification)
         write_json_exclusive(packet_path, packet)

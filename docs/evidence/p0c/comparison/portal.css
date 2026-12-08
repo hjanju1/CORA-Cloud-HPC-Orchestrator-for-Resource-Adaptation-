@@ -1,0 +1,31 @@
+/* Local-only styles for the redacted CORA P0-C evidence portal. */
+:root {
+  color-scheme: dark;
+  --cora-bg: #0b1322;
+  --cora-panel: #14233a;
+  --cora-border: #31506d;
+  --cora-ink: #eff6ff;
+  --cora-muted: #a5bed5;
+  --cora-cyan: #7ae7df;
+  --cora-gold: #ffd38a;
+}
+html { scroll-behavior: smooth; }
+body { min-width: 0; }
+a { text-underline-offset: 0.18em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--cora-gold); outline-offset: 3px; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .65rem .85rem; border-radius: .4rem; background: var(--cora-gold); color: #0b1322; font-weight: 700; }
+.skip-link:focus { top: 1rem; }
+.portal-footer { max-width: 1650px; margin: 0 auto; padding: 1rem 4vw 2rem; color: var(--cora-muted); font-size: .9rem; }
+@media (max-width: 720px) {
+  header { padding: 1.15rem 1rem !important; }
+  header h1 { font-size: 1.55rem !important; line-height: 1.2; }
+  header p { font-size: .92rem; }
+  nav { position: static !important; gap: .55rem 1rem !important; padding: .75rem 1rem !important; }
+  nav a { min-height: 2rem; display: inline-flex; align-items: center; }
+  main { padding: 1rem 1rem 3rem !important; }
+  section, .card { padding: 1rem !important; }
+  .cols { grid-template-columns: minmax(0, 1fr) !important; }
+  table { display: block; overflow-x: auto; }
+  pre { font-size: .78rem !important; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

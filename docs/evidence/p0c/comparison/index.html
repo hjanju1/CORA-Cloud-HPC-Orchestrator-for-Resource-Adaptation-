@@ -17,11 +17,13 @@
     details{margin-top:12px;border:1px solid var(--border);border-radius:7px;padding:10px;background:#102238}summary{cursor:pointer;color:var(--cyan);font-weight:650}
     @media print{nav{display:none!important}main{max-width:none}pre{max-height:none}section{page-break-inside:avoid}}
   </style>
+  <link rel="stylesheet" href="portal.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header><h1>CORA: Source Snapshot → WorkloadIR → Slurm Script</h1><p>CORA · redacted historical P0-C evidence summary</p></header>
-<nav><a href="index.html">Overview</a><a href="lineage.html">Field lineage</a><a href="steps.html">40-step model</a><a href="comparison.html">Snapshot → IR → Slurm</a><a href="integrity.html">Integrity &amp; limits</a></nav>
-<main>
+<nav aria-label="Evidence portal navigation"><a href="index.html">Overview</a><a href="lineage.html">Field lineage</a><a href="steps.html">40-step model</a><a href="comparison.html">Snapshot → IR → Slurm</a><a href="integrity.html">Integrity &amp; limits</a></nav>
+<main id="main-content">
 <div class="warning"><b>Historical evidence, redacted for public review.</b> This static page preserves the scientific comparison and recorded execution semantics while replacing site identities, user names, private paths, credentials, and private data names with placeholders. It is not a fresh Kubernetes query, a live target connection, or a reproducibility certificate.</div>
 <section id="overview"><h2>Read this comparison correctly</h2><p><b>Kubernetes source snapshot:</b> read-only observed controller, Pods, images, resources, and runtime hints. <b>WorkloadIR:</b> checked application semantics and coordination requirements. <b>Slurm script:</b> site-specific scheduler and runtime implementation.</p><p><b>What this demonstrates:</b> a basic field mapper can translate resource and command fields, but the recorded P0-C path also carries a checked collective-training contract, governed artifact preparation, reviewed mapping, and scheduler-native launch. The comparison is a trace of historical recorded artifacts, not evidence that every scientific property was inferred autonomously.</p></section>
 <section class="cols">
@@ -75,4 +77,4 @@ srun --ntasks=2 &lt;CONTAINER_RUNTIME&gt; exec &lt;TARGET_SIF&gt; \
 </section>
 <section id="translation"><h2>Where translation happens</h2><table><thead><tr><th>Stage</th><th>Recorded meaning</th><th>Public interpretation</th></tr></thead><tbody><tr><td>Observation</td><td>StatefulSet, two Pods, resources, runtime hints</td><td>Source facts are normalized without treating controller shape as scientific meaning.</td></tr><tr><td>Semantic checkpoint</td><td>Static collective, Gloo, rank topology, synchronized steps</td><td>Application requirements are checked separately from runtime observation.</td></tr><tr><td>Planning</td><td>Partition and target candidate records</td><td>Resources and topology become explicit candidate choices.</td></tr><tr><td>Execution</td><td>Shared allocation with two ranks</td><td>Slurm-native launch semantics replace Kubernetes launch semantics.</td></tr><tr><td>Verification</td><td>Scheduler completion, synchronization checks, archived per-file artifact hashes, and final certification in the later append-only report revision</td><td>Scientific verification is separate from process exit. An earlier report revision failed because a scheduler node-field parser confused <code>ReqNodeList</code> with <code>NodeList</code>; the public candidate has not undergone a fresh infrastructure-connected execution.</td></tr></tbody></table></section>
 <section id="links"><h2>Source navigation</h2><p>Use the <a href="../../../architecture.md">CORA architecture guide</a>, <a href="../../../publication/P0_SUPPORT_MATRIX.md">P0 support matrix</a>, and <a href="../../../reproducibility.md">reproducibility boundary</a> for implementation and claim limits.</p></section>
-</main></body></html>
+</main><footer class="portal-footer">Redacted historical evidence · no fresh target execution · <a href="../../../index.md">CORA documentation index</a></footer></body></html>

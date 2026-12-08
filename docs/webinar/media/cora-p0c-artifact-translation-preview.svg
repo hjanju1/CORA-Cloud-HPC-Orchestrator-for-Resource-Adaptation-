@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">CORA P0-C artifact translation explainer</title>
+  <desc id="desc">A publication-safe preview card for the selected artifact translation explainer, showing a generic OCI to digest to SIF to Slurm pipeline without source-video frames.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#071522"/><stop offset="1" stop-color="#12354a"/></linearGradient>
+    <linearGradient id="line" x1="0" x2="1"><stop offset="0" stop-color="#46d9d3"/><stop offset="1" stop-color="#9be6ad"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#5de1d6"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><path d="M0 0H1280V12H0z" fill="#48d8d1"/>
+  <text x="78" y="96" fill="#5de1d6" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2">CORA  /  TECHNICAL EXPLAINER</text>
+  <text x="78" y="188" fill="#edf6ff" font-family="DejaVu Sans, Arial, sans-serif" font-size="48" font-weight="700">Artifact translation</text>
+  <text x="78" y="242" fill="#c4d6e5" font-family="DejaVu Sans, Arial, sans-serif" font-size="29">From approved source image to target-native execution</text>
+  <g fill="none" stroke="url(#line)" stroke-width="4" marker-end="url(#arrow)"><path d="M290 403H410"/><path d="M570 403H690"/><path d="M850 403H970"/></g>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="78" y="332" width="212" height="142" rx="14" fill="#102b40" stroke="#39657e" stroke-width="2"/><rect x="410" y="332" width="160" height="142" rx="14" fill="#123449" stroke="#39657e" stroke-width="2"/><rect x="690" y="332" width="160" height="142" rx="14" fill="#173d4d" stroke="#39657e" stroke-width="2"/><rect x="970" y="332" width="220" height="142" rx="14" fill="#1b4650" stroke="#55c9a9" stroke-width="2"/>
+    <text x="106" y="376" fill="#5de1d6" font-size="14" font-weight="700">SOURCE</text><text x="106" y="421" fill="#edf6ff" font-size="23" font-weight="700">OCI image</text><text x="106" y="449" fill="#a8bfd1" font-size="14">approved reference</text>
+    <text x="438" y="376" fill="#5de1d6" font-size="14" font-weight="700">IDENTITY</text><text x="438" y="421" fill="#edf6ff" font-size="23" font-weight="700">Digest</text><text x="438" y="449" fill="#a8bfd1" font-size="14">exact binding</text>
+    <text x="718" y="376" fill="#5de1d6" font-size="14" font-weight="700">TARGET</text><text x="718" y="421" fill="#edf6ff" font-size="23" font-weight="700">SIF</text><text x="718" y="449" fill="#a8bfd1" font-size="14">staged artifact</text>
+    <text x="998" y="376" fill="#5de1d6" font-size="14" font-weight="700">EXECUTION</text><text x="998" y="421" fill="#edf6ff" font-size="23" font-weight="700">Slurm launch</text><text x="998" y="449" fill="#a8bfd1" font-size="14">provider-native boundary</text>
+  </g>
+  <rect x="78" y="550" width="780" height="68" rx="14" fill="#102b40" stroke="#39657e" stroke-width="2"/>
+  <text x="110" y="593" fill="#edf6ff" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700">02:33  ·  1920×1080  ·  silent  ·  selected source candidate</text>
+  <text x="78" y="670" fill="#7ca8bb" font-family="DejaVu Sans, Arial, sans-serif" font-size="16">Technical accuracy: pass with wording review · rights, captions, and final publication approval pending</text>
+</svg>

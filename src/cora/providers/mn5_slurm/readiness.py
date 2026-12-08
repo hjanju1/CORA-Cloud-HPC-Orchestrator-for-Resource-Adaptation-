@@ -395,10 +395,29 @@ def _load_source_contract(
     snapshot: CloudWorkloadSnapshot,
     oci: dict[str, Any],
     oci_evidence_reference: str,
+    bundle_root: Path | None = None,
 ) -> SourceTrainingContract:
-    source_file = repo_root / "examples" / "distributed_llm" / "app" / "train.py"
-    dockerfile = repo_root / "examples" / "distributed_llm" / "docker" / "Dockerfile"
-    manifest_file = repo_root / "examples" / "distributed_llm" / "model_manifest.json"
+    bundle = None
+    if bundle_root is not None:
+        from cora.external_bundle import load_external_bundle
+
+        bundle = load_external_bundle(bundle_root)
+    if bundle is not None:
+        source_file = bundle.path("source_file")
+        dockerfile = bundle.path("dockerfile")
+        manifest_file = bundle.path("model_manifest")
+        source_reference = bundle.reference("source_file")
+        dockerfile_reference = bundle.reference("dockerfile")
+        manifest_reference = bundle.reference("model_manifest")
+        dataset_contract_reference = bundle.reference("dataset_contract")
+    else:
+        source_file = repo_root / "examples" / "distributed_llm" / "app" / "train.py"
+        dockerfile = repo_root / "examples" / "distributed_llm" / "docker" / "Dockerfile"
+        manifest_file = repo_root / "examples" / "distributed_llm" / "model_manifest.json"
+        source_reference = "examples/distributed_llm/app/train.py"
+        dockerfile_reference = "examples/distributed_llm/docker/Dockerfile"
+        manifest_reference = "examples/distributed_llm/model_manifest.json"
+        dataset_contract_reference = "examples/distributed_llm/kubernetes/dataset-configmap.yaml"
     for path in (source_file, dockerfile, manifest_file):
         _require(path)
     defaults = _source_defaults(source_file)
@@ -467,10 +486,10 @@ def _load_source_contract(
         source_evidence=(
             "01-source-snapshot.json",
             "01-source-facts.json",
-            "examples/distributed_llm/app/train.py",
-            "examples/distributed_llm/docker/Dockerfile",
-            "examples/distributed_llm/model_manifest.json",
-            "examples/distributed_llm/kubernetes/dataset-configmap.yaml",
+            source_reference,
+            dockerfile_reference,
+            manifest_reference,
+            dataset_contract_reference,
             oci_evidence_reference,
             "04-semantic-analysis.json",
             "02-semantic-revision-check.json",
@@ -518,7 +537,12 @@ def _load_semantic_analysis(run_path: Path) -> SemanticAnalysisResult:
     return analysis
 
 
-def _resolve_manifest_evidence(repo_root: Path, run_path: Path, reference: str) -> Path:
+def _resolve_manifest_evidence(
+    repo_root: Path,
+    run_path: Path,
+    reference: str,
+    bundle_root: Path | None = None,
+) -> Path:
     """Resolve a manifest-declared evidence reference inside the snapshot.
 
     Artifact evidence is part of the captured source snapshot.  A compiler may
@@ -529,8 +553,14 @@ def _resolve_manifest_evidence(repo_root: Path, run_path: Path, reference: str) 
     if not reference or "\x00" in reference:
         raise ReadinessValidationError("OCI inspection evidence reference is missing or unsafe")
     raw = Path(reference)
-    candidates = (raw,) if raw.is_absolute() else (repo_root / raw, run_path / raw)
+    candidates = (raw,) if raw.is_absolute() else (
+        repo_root / raw,
+        run_path / raw,
+        *((bundle_root / raw,) if bundle_root is not None else ()),
+    )
     allowed_roots = (repo_root.resolve(), run_path.resolve())
+    if bundle_root is not None:
+        allowed_roots = (*allowed_roots, bundle_root.resolve())
     for candidate in candidates:
         if candidate.is_symlink() or not candidate.is_file():
             continue
@@ -541,7 +571,12 @@ def _resolve_manifest_evidence(repo_root: Path, run_path: Path, reference: str) 
     raise ReadinessValidationError(f"OCI inspection evidence is unavailable: {reference}")
 
 
-def _load_oci(repo_root: Path, run_path: Path, manifest: ArtifactManifest) -> tuple[dict[str, Any], str]:
+def _load_oci(
+    repo_root: Path,
+    run_path: Path,
+    manifest: ArtifactManifest,
+    bundle_root: Path | None = None,
+) -> tuple[dict[str, Any], str]:
     """Load OCI evidence through the active manifest's provenance binding."""
 
     container = next((item for item in manifest.artifacts if item.artifact_type == "container_image"), None)
@@ -554,7 +589,10 @@ def _load_oci(repo_root: Path, run_path: Path, manifest: ArtifactManifest) -> tu
     )
     if not references:
         raise ReadinessValidationError("artifact manifest has no OCI inspection evidence reference")
-    resolved = tuple(_resolve_manifest_evidence(repo_root, run_path, reference) for reference in references)
+    resolved = tuple(
+        _resolve_manifest_evidence(repo_root, run_path, reference, bundle_root=bundle_root)
+        for reference in references
+    )
     if len({path.resolve() for path in resolved}) != 1:
         raise ReadinessValidationError("artifact manifest contains conflicting OCI inspection evidence references")
     path = resolved[0]
@@ -566,7 +604,12 @@ def _load_oci(repo_root: Path, run_path: Path, manifest: ArtifactManifest) -> tu
     try:
         reference = path.resolve().relative_to(repo_root.resolve()).as_posix()
     except ValueError:
-        reference = path.resolve().relative_to(run_path.resolve()).as_posix()
+        try:
+            reference = path.resolve().relative_to(run_path.resolve()).as_posix()
+        except ValueError:
+            if bundle_root is None:
+                raise ReadinessValidationError("OCI inspection evidence is outside the captured roots")
+            reference = path.resolve().relative_to(bundle_root.resolve()).as_posix()
     return value, reference
 
 
@@ -642,6 +685,7 @@ def compile_post_staging(
     conversion_attempt_id: str | None = None,
     staging_attempt_id: str | None = None,
     walltime: str | None = None,
+    bundle_root: Path | None = None,
     created_at: datetime | None = None,
 ) -> tuple[PostStagingReadiness, ExecutionSpecification, str]:
     """Compile a plan from the active run without contacting either platform."""
@@ -680,8 +724,14 @@ def compile_post_staging(
     target = TargetCapabilityPassport.model_validate(_read_json(_require(run_path / "06-target-capability-passport.json")))
     snapshot = CloudWorkloadSnapshot.model_validate(_read_json(_require(run_path / "01-source-snapshot.json")))
     report = _load_target_report(run_path)
-    oci, oci_evidence_reference = _load_oci(repo_root, run_path, manifest)
-    source_contract = _load_source_contract(repo_root, snapshot, oci, oci_evidence_reference)
+    oci, oci_evidence_reference = _load_oci(repo_root, run_path, manifest, bundle_root=bundle_root)
+    source_contract = _load_source_contract(
+        repo_root,
+        snapshot,
+        oci,
+        oci_evidence_reference,
+        bundle_root=bundle_root,
+    )
     conversion = load_preparation_evidence(run_path, context.conversion.attempt_id)
     request = load_staging_request(run_path)
     authorization = load_staging_authorization(run_path)
@@ -772,7 +822,15 @@ def compile_post_staging(
     artifact_plan = _artifact_plan(context, target_sif)
     provider = MN5SlurmProvider(target, config=config)
     provider_plan = provider.prepare(blueprint, artifact_plan, validation_report=report)
-    model_path = _docker_env(repo_root / "examples" / "distributed_llm" / "docker" / "Dockerfile").get("MODEL_DIR")
+    if bundle_root is not None:
+        from cora.external_bundle import load_external_bundle
+
+        bundle = load_external_bundle(bundle_root)
+        assert bundle is not None
+        dockerfile_path = bundle.path("dockerfile")
+    else:
+        dockerfile_path = repo_root / "examples" / "distributed_llm" / "docker" / "Dockerfile"
+    model_path = _docker_env(dockerfile_path).get("MODEL_DIR")
     if not model_path:
         raise ReadinessValidationError("Dockerfile does not provide MODEL_DIR")
     launch = ContainerLaunchContract(
@@ -787,7 +845,7 @@ def compile_post_staging(
             "TORCH_DISTRIBUTED_BACKEND": source_contract.backend,
             "CPU_THREADS": str(source_contract.cpu_threads),
         },
-        provenance=("OCI embedded entrypoint", "examples/distributed_llm/app/train.py", "frozen source snapshot"),
+        provenance=("OCI embedded entrypoint", source_contract.source_evidence[2], "frozen source snapshot"),
         distributed_environment=_distributed_contract(),
     )
     provider_plan = provider_plan.model_copy(update={"container_launch_contract": launch})

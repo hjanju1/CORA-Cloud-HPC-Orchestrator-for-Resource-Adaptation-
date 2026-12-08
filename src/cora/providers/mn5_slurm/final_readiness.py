@@ -585,6 +585,7 @@ def compile_final_execution(
     hold_policy: HoldPolicySelection,
     conversion_attempt_id: str | None = None,
     staging_attempt_id: str | None = None,
+    bundle_root: Path | None = None,
     revision: int = 16,
     created_at: datetime | None = None,
 ) -> tuple[FinalExecutionSpecification, ExecutionApprovalPacket, str]:
@@ -599,6 +600,7 @@ def compile_final_execution(
         conversion_attempt_id=conversion_attempt_id,
         staging_attempt_id=staging_attempt_id,
         walltime=walltime_review.walltime,
+        bundle_root=bundle_root,
         created_at=now,
     )
     if prior.original_blueprint_hash != base.original_blueprint_hash or prior.artifact_binding.target_sif_sha256 != base.artifact_binding.target_sif_sha256:

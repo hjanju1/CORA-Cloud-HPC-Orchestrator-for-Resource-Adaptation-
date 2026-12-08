@@ -1,4 +1,4 @@
-"""Cognitive Orchestrator for Resource Adaptation core foundation."""
+"""Cloud–HPC Orchestrator for Resource Adaptation core foundation."""
 
 from .version import BLUEPRINT_VERSION, CORE_MODEL_VERSION
 

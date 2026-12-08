@@ -5,6 +5,12 @@ workload-specific behavior in typed contracts, semantic descriptors, and
 execution adapters. The six-plane grouping below is a documentation view of
 the implemented source tree; it is not a second runtime architecture.
 
+![CORA six-plane architecture](assets/graphics/cora-six-plane-architecture.svg)
+
+The [end-to-end P0-C workflow](assets/graphics/cora-p0c-end-to-end-workflow.svg)
+and [semantic resource and artifact adaptation](assets/graphics/cora-semantic-resource-artifact-adaptation.svg)
+diagrams provide the repository-native visual summaries used by the README.
+
 ```mermaid
 flowchart LR
   A[Source observation] --> B[Semantic analysis]
