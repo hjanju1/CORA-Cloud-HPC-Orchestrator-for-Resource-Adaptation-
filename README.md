@@ -60,10 +60,6 @@ The architecture is a documentation view of the implemented source tree, not
 a second runtime architecture. Read the [detailed architecture
 documentation](docs/architecture.md) and [semantic contracts](docs/architecture/SEMANTIC_CONTRACTS.md).
 
-
-See the [end-to-end workflow diagram](docs/assets/graphics/cora-p0c-end-to-end-workflow.svg)
-and [semantic/resource/artifact adaptation diagram](docs/assets/graphics/cora-semantic-resource-artifact-adaptation.svg).
-
 ## CORA in Action — Demonstration Videos
 
 The demonstrations describe the historical P0-C reference path. The video
