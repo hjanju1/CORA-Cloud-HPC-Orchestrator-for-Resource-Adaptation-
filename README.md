@@ -40,7 +40,7 @@ checkpoint continuation, or automatic execution authorization.
 ## Architecture
 
 <p align="center">
-  <img src="docs/assets/graphics/cora-six-plane-architecture.svg" alt="CORA six-plane architecture: observation, semantics, planning, artifact adaptation, governed provider execution, and verification and evidence" width="1000">
+  <img src="docs/assets/graphics/CORA_architecture.png" alt="Original CORA Core Architecture and Agentic CORA Architecture" width="100%">
 </p>
 
 CORA separates six planes so that a source observation, a semantic conclusion,
@@ -71,19 +71,24 @@ and [semantic/resource/artifact adaptation diagram](docs/assets/graphics/cora-se
 
 ## CORA in Action — Demonstration Videos
 
-The demonstrations describe the historical P0-C reference path. The source
-recordings are retained outside this repository while confidentiality, rights,
-accessibility, and final publication clearance are completed. No large video
-files are copied into Git history, and no unverified download URL is published.
-See the [media catalogue](docs/evidence/media-manifest.md) and [release-assets
-plan](docs/webinar/RELEASE_ASSETS.md) for the controlled update points.
+The demonstrations describe the historical P0-C reference path. The video
+assets are uploaded to the configured GitHub `v0.1.0` draft release, while the
+source recordings remain outside this repository. Because GitHub was not
+reachable from the release-preparation environment, these links are retained
+as draft/unverified rather than marked publicly available. See the [media
+catalogue](docs/evidence/media-manifest.md) and [release-assets plan](docs/webinar/RELEASE_ASSETS.md)
+for the controlled update points.
 
 <details open>
 <summary><strong>Main demonstration — Kubernetes to MareNostrum 5</strong></summary>
 
 <p align="center">
-  <img src="docs/webinar/media/cora-p0c-main-demonstration-preview.svg" alt="Preview card for the CORA P0-C end-to-end Kubernetes-to-MareNostrum 5 demonstration" width="900">
+  <a href="https://github.com/hjanju1/CORA-Cloud-HPC-Orchestrator-for-Resource-Adaptation-/releases/download/v0.1.0/FINAL_CORA_DEMO.mp4">
+    <img src="docs/webinar/media/CORA_P0C_Main_Demonstration_Thumbnail.jpg" alt="Watch the CORA P0-C end-to-end Kubernetes-to-MareNostrum 5 demonstration" width="900">
+  </a>
 </p>
+
+<p align="center"><a href="https://github.com/hjanju1/CORA-Cloud-HPC-Orchestrator-for-Resource-Adaptation-/releases/download/v0.1.0/FINAL_CORA_DEMO.mp4"><strong>▶ Watch / Download Video — FINAL_CORA_DEMO.mp4</strong></a></p>
 
 An end-to-end demonstration of adapting a Kubernetes-observed distributed
 training workload to a target-native MareNostrum 5 Slurm execution path,
@@ -93,10 +98,9 @@ verification.
 
 **Duration:** approximately 18 minutes (`18:01` in the selected source).
 
-**Recording availability:** pending an approved attendee-facing URL and GitHub
-Release asset. The future stable asset name is
-`CORA_P0C_Main_Demonstration_1080p.mp4`; the original source remains outside
-the repository and must not be uploaded as-is.
+**Availability:** GitHub `v0.1.0` draft-release asset uploaded as
+`FINAL_CORA_DEMO.mp4`. Public resolution could not be verified from the current
+environment, so this is not yet marked as publicly available.
 
 </details>
 
@@ -104,8 +108,12 @@ the repository and must not be uploaded as-is.
 <summary><strong>Artifact translation explainer — OCI identity to verified SIF</strong></summary>
 
 <p align="center">
-  <img src="docs/webinar/media/cora-p0c-artifact-translation-preview.svg" alt="Preview card for the CORA artifact translation explainer" width="900">
+  <a href="https://github.com/hjanju1/CORA-Cloud-HPC-Orchestrator-for-Resource-Adaptation-/releases/download/v0.1.0/CORA_P0C_Artifact_Translation_Explainer_SILENT_1080p.mp4">
+    <img src="docs/webinar/media/CORA_P0C_Artifact_Translation_Thumbnail.jpg" alt="Watch the CORA artifact translation explainer" width="900">
+  </a>
 </p>
+
+<p align="center"><a href="https://github.com/hjanju1/CORA-Cloud-HPC-Orchestrator-for-Resource-Adaptation-/releases/download/v0.1.0/CORA_P0C_Artifact_Translation_Explainer_SILENT_1080p.mp4"><strong>▶ Watch / Download Video — CORA_P0C_Artifact_Translation_Explainer_SILENT_1080p.mp4</strong></a></p>
 
 Explains OCI container identity, artifact inspection, preparation, OCI-to-SIF
 conversion, target staging, and integrity verification before governed HPC
@@ -114,11 +122,10 @@ execution.
 **Duration:** approximately 2 minutes and 33 seconds (`02:33` in the selected
 source).
 
-**Recording availability:** pending final rights, confidentiality,
-accessibility, and publication approval. The future stable asset name is
-`CORA_P0C_Artifact_Translation_Explainer_1080p.mp4`. Add the approved Release
-asset link to the [release-assets catalogue](docs/webinar/RELEASE_ASSETS.md)
-when available; do not replace it with a guessed URL.
+**Availability:** GitHub `v0.1.0` draft-release asset uploaded as
+`CORA_P0C_Artifact_Translation_Explainer_SILENT_1080p.mp4`. Public resolution
+could not be verified from the current environment, so this is not yet marked
+as publicly available.
 
 </details>
 
